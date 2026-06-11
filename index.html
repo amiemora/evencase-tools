@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Texas Family Law Tools & Calculators (2026) | EvenCase</title>
+  <meta name="description" content="Free Texas family law calculators — child support, parenting plans, and more. Based on the Texas Family Code. No login required. Built by EvenCase.">
+  <link rel="canonical" href="https://tools.evencase.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Texas Family Law Tools | EvenCase">
+  <meta property="og:description" content="Free calculators for child support, custody schedules, and more. Based on Texas law. No login, no fees.">
+  <meta property="og:url" content="https://tools.evencase.com/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Free Texas Family Law Tools | EvenCase">
+  <meta name="twitter:description" content="Free calculators for child support, custody schedules, and more. Based on Texas law.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "EvenCase Tools",
+    "description": "Free Texas family law calculators and tools for self-represented litigants.",
+    "url": "https://tools.evencase.com",
+    "publisher": {
+      "@type": "Organization",
+      "name": "EvenCase",
+      "url": "https://evencase.com"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Texas Family Law Tools",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "url": "https://tools.evencase.com/child-support-calculator",
+        "name": "Texas Child Support Calculator"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "url": "https://tools.evencase.com/parenting-plan-builder",
+        "name": "Texas Parenting Plan Builder"
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ec-primary: #2a6b5a;
+      --ec-primary-light: #3a8b72;
+      --ec-primary-ghost: rgba(42, 107, 90, 0.08);
+      --ec-primary-glow: rgba(42, 107, 90, 0.15);
+
+      --ec-bg: #f8f7f4;
+      --ec-surface: #ffffff;
+      --ec-border: #e5e7eb;
+
+      --ec-text: #1a1a1a;
+      --ec-text-muted: #6b7280;
+      --ec-text-light: #9ca3af;
+
+      --ec-success: #16a34a;
+      --ec-success-ghost: rgba(22, 163, 74, 0.08);
+
+      --ec-radius-sm: 6px;
+      --ec-radius-md: 10px;
+      --ec-radius-lg: 16px;
+      --ec-radius-xl: 20px;
+
+      --ec-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--ec-font);
+      background: var(--ec-bg);
+      color: var(--ec-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--ec-border);
+      background: var(--ec-surface);
+    }
+    .site-logo {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ec-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .site-logo span { color: var(--ec-text-muted); font-weight: 400; }
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--ec-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .header-cta:hover { background: var(--ec-primary-light); }
+
+    /* Page */
+    .page { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 64px 20px 48px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: var(--ec-success-ghost);
+      color: var(--ec-success);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 .accent { color: var(--ec-primary); }
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--ec-text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* Tools Grid */
+    .tools-section {
+      padding: 0 0 40px;
+    }
+    .tools-section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ec-text-light);
+      margin-bottom: 16px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .tool-card {
+      background: var(--ec-surface);
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-lg);
+      padding: 28px;
+      text-decoration: none;
+      color: var(--ec-text);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--ec-primary);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .tool-card:hover {
+      border-color: var(--ec-primary);
+      box-shadow: 0 8px 24px rgba(42, 107, 90, 0.1);
+      transform: translateY(-2px);
+    }
+    .tool-card:hover::before { transform: scaleX(1); }
+
+    .tool-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--ec-primary-ghost);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+
+    .tool-card h2 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .tool-card p {
+      font-size: 0.875rem;
+      color: var(--ec-text-muted);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .tool-tag {
+      display: inline-flex;
+      padding: 3px 10px;
+      background: var(--ec-bg);
+      border-radius: 20px;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--ec-text-muted);
+    }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ec-primary);
+      transition: gap 0.2s;
+    }
+    .tool-card:hover .tool-link { gap: 10px; }
+
+    /* Coming Soon Card */
+    .tool-card.coming-soon {
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    .tool-card.coming-soon .tool-icon { filter: grayscale(1); opacity: 0.5; }
+    .coming-soon-badge {
+      display: inline-flex;
+      padding: 3px 10px;
+      background: #f3f4f6;
+      color: var(--ec-text-light);
+      border-radius: 20px;
+      font-size: 0.6875rem;
+      font-weight: 600;
+    }
+
+    /* Trust Bar */
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      padding: 32px 0;
+      margin: 8px 0 40px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--ec-text-muted);
+    }
+    .trust-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 48px 0;
+      border-top: 1px solid var(--ec-border);
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .about-section h2 {
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .about-section p {
+      font-size: 0.9375rem;
+      color: var(--ec-text-muted);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .about-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      background: var(--ec-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--ec-radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .about-cta:hover {
+      background: var(--ec-primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(42, 107, 90, 0.25);
+    }
+
+    .about-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .about-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      color: var(--ec-text-muted);
+      line-height: 1.5;
+    }
+    .about-features .check {
+      color: var(--ec-success);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--ec-border);
+      font-size: 0.8125rem;
+      color: var(--ec-text-muted);
+    }
+    .site-footer a { color: var(--ec-primary); text-decoration: none; }
+    .legal-disclaimer {
+      font-size: 0.75rem;
+      color: var(--ec-text-light);
+      max-width: 600px;
+      margin: 12px auto 0;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 40px 16px 32px; }
+      .hero h1 { font-size: 1.75rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .trust-bar { gap: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/" class="site-logo">EvenCase <span>Tools</span></a>
+    <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=homepage&utm_content=header"
+       class="header-cta">Try EvenCase Free →</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">✅ Updated for 2026 · Based on the Texas Family Code</div>
+    <h1>Free <span class="accent">Texas Family Law</span> Tools</h1>
+    <p>Calculators and guides built for people navigating divorce, custody, and child support without an attorney. Accurate, instant, no login required.</p>
+  </section>
+
+  <div class="page">
+    <div class="trust-bar">
+      <div class="trust-item"><span class="trust-icon">⚖️</span> Based on TX Family Code</div>
+      <div class="trust-item"><span class="trust-icon">🔒</span> No data collected</div>
+      <div class="trust-item"><span class="trust-icon">⚡</span> Instant results</div>
+      <div class="trust-item"><span class="trust-icon">💰</span> 100% free</div>
+    </div>
+
+    <section class="tools-section">
+      <div class="tools-section-title">Available Tools</div>
+      <div class="tools-grid">
+        <a href="/child-support-calculator" class="tool-card">
+          <div class="tool-icon">💵</div>
+          <h2>Child Support Calculator</h2>
+          <p>Calculate your estimated monthly child support using the official Texas guidelines — income cap, deductions, and multi-family adjustments included.</p>
+          <div class="tool-tags">
+            <span class="tool-tag">§154.125</span>
+            <span class="tool-tag">$11,700 Cap</span>
+            <span class="tool-tag">Self-Employment</span>
+          </div>
+          <span class="tool-link">Use Calculator →</span>
+        </a>
+
+        <a href="/parenting-plan-builder" class="tool-card">
+          <div class="tool-icon">📋</div>
+          <h2>Parenting Plan Builder</h2>
+          <p>See your exact Standard Possession Order schedule — weekends, holidays, and summer — with visual time-split and holiday rotation by year.</p>
+          <div class="tool-tags">
+            <span class="tool-tag">§153.312–317</span>
+            <span class="tool-tag">SPO / ESPO</span>
+            <span class="tool-tag">Holidays</span>
+          </div>
+          <span class="tool-link">Build Plan →</span>
+        </a>
+
+        <div class="tool-card coming-soon">
+          <div class="tool-icon">🏠</div>
+          <h2>Property Division Estimator</h2>
+          <p>Estimate how community property and debts may be divided in a Texas divorce based on common judicial approaches.</p>
+          <div class="tool-tags">
+            <span class="tool-tag">§7.001</span>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </div>
+        </div>
+
+        <div class="tool-card coming-soon">
+          <div class="tool-icon">📊</div>
+          <h2>Divorce Cost Estimator</h2>
+          <p>Get a realistic estimate of what your Texas divorce may cost — filing fees, service costs, mediation, and attorney ranges by county.</p>
+          <div class="tool-tags">
+            <span class="tool-tag">Filing Fees</span>
+            <span class="coming-soon-badge">Coming Soon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="about-grid">
+        <div>
+          <h2>Built for people navigating family court alone</h2>
+          <p>Going through a divorce or custody case without a lawyer is stressful enough. You shouldn't have to guess what the law says about child support or possession schedules.</p>
+          <p>EvenCase tools give you the same calculations your attorney would run — based on the actual Texas Family Code — for free.</p>
+          <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=homepage&utm_content=about"
+             class="about-cta">Try EvenCase Free →</a>
+        </div>
+        <ul class="about-features">
+          <li><span class="check">✓</span> <strong>Personalized deadlines</strong> — know exactly when every filing is due based on your case type and county</li>
+          <li><span class="check">✓</span> <strong>Document checklists</strong> — see which forms you need, pre-filled with your case info</li>
+          <li><span class="check">✓</span> <strong>Hearing prep guides</strong> — step-by-step walkthroughs for what to say and bring</li>
+          <li><span class="check">✓</span> <strong>Calendar sync</strong> — deadlines auto-added to Google Calendar or Apple Calendar</li>
+          <li><span class="check">✓</span> <strong>100% based on Texas law</strong> — every recommendation cites the specific statute</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a href="https://evencase.com">EvenCase</a> · Free legal tools for self-represented litigants
+    <div class="legal-disclaimer">
+      These tools provide general information based on the Texas Family Code and do not constitute legal advice. Results are estimates only. Actual outcomes depend on judicial discretion and individual circumstances. Consult a licensed attorney for advice specific to your situation.
+    </div>
+  </footer>
+</body>
+</html>
