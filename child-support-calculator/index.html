@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary Meta -->
+  <title>Free Texas Child Support Calculator (2026) | EvenCase</title>
+  <meta name="description" content="Calculate Texas child support using the official guideline formula. Updated for 2026 with the new $11,700 income cap. Free, instant, no login required.">
+  <link rel="canonical" href="https://tools.evencase.com/child-support-calculator">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Texas Child Support Calculator (2026) | EvenCase">
+  <meta property="og:description" content="Calculate Texas child support using the official §154.125 guideline formula. Updated with the new $11,700/mo income cap.">
+  <meta property="og:url" content="https://tools.evencase.com/child-support-calculator">
+  <meta property="og:site_name" content="EvenCase Tools">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Texas Child Support Calculator",
+    "description": "Calculate Texas child support using the official guideline formula under §154.125. Updated for 2026.",
+    "url": "https://tools.evencase.com/child-support-calculator",
+    "applicationCategory": "Legal",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "EvenCase", "url": "https://evencase.com" }
+  }
+  </script>
+
+  <!-- Breadcrumbs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Tools", "item": "https://tools.evencase.com" },
+      { "@type": "ListItem", "position": 2, "name": "Child Support Calculator", "item": "https://tools.evencase.com/child-support-calculator" }
+    ]
+  }
+  </script>
+
+  <!-- FAQ Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How is child support calculated in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas child support is calculated as a percentage of the obligor's monthly net resources. For one child, the guideline is 20%. For two children, 25%. These percentages are defined in Texas Family Code §154.125. Net resources are calculated by taking gross income and subtracting federal income tax, Social Security (6.2%), Medicare (1.45%), union dues, and the child's health insurance premiums."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Texas child support income cap for 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "As of September 1, 2025, the Texas child support net resources cap is $11,700 per month. Guideline percentages only apply to income up to this cap. For income above the cap, a court may order additional support if the child's proven needs require it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What counts as income for Texas child support?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gross income for child support includes wages, salary, commissions, overtime, bonuses, self-employment income, rental income, dividends, interest, retirement benefits, Social Security (not SSI), unemployment, and workers' compensation. It does not include TANF, SSI, or foster care payments."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ============================================================
+       Design Tokens
+       ============================================================ */
+    :root {
+      --ec-primary: #2a6b5a;
+      --ec-primary-light: #3a8b72;
+      --ec-primary-ghost: rgba(42, 107, 90, 0.08);
+      --ec-primary-glow: rgba(42, 107, 90, 0.15);
+      --ec-accent: #e76f51;
+      --ec-accent-ghost: rgba(231, 111, 81, 0.1);
+
+      --ec-bg: #f8f7f4;
+      --ec-surface: #ffffff;
+      --ec-surface-raised: #ffffff;
+      --ec-border: #e5e7eb;
+      --ec-border-light: #f0f0ee;
+
+      --ec-text: #1a1a1a;
+      --ec-text-muted: #6b7280;
+      --ec-text-light: #9ca3af;
+
+      --ec-urgent: #dc2626;
+      --ec-success: #16a34a;
+      --ec-success-ghost: rgba(22, 163, 74, 0.08);
+      --ec-warning: #f59e0b;
+      --ec-warning-ghost: rgba(245, 158, 11, 0.08);
+
+      --ec-radius-sm: 6px;
+      --ec-radius-md: 10px;
+      --ec-radius-lg: 14px;
+      --ec-radius-xl: 20px;
+
+      --ec-font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ec-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ec-font-mono: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    /* ============================================================
+       Reset & Base
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--ec-font-body);
+      background: var(--ec-bg);
+      color: var(--ec-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============================================================
+       Layout
+       ============================================================ */
+    .page-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ============================================================
+       Header
+       ============================================================ */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--ec-border);
+      background: var(--ec-surface);
+    }
+
+    .site-logo {
+      font-family: var(--ec-font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ec-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .site-logo span { color: var(--ec-text-muted); font-weight: 400; }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--ec-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .header-cta:hover { background: var(--ec-primary-light); }
+
+    /* ============================================================
+       Hero
+       ============================================================ */
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--ec-success-ghost);
+      color: var(--ec-success);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--ec-font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      color: var(--ec-text);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.0625rem;
+      color: var(--ec-text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.55;
+    }
+
+    /* ============================================================
+       Calculator Card
+       ============================================================ */
+    .calc-card {
+      background: var(--ec-surface);
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .calc-card-title {
+      font-family: var(--ec-font-display);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--ec-text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calc-card-title .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ec-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       Form Fields
+       ============================================================ */
+    .field-group {
+      margin-bottom: 20px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ec-text);
+      margin-bottom: 6px;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ec-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-sm);
+      font-family: var(--ec-font-body);
+      font-size: 0.9375rem;
+      color: var(--ec-text);
+      background: var(--ec-surface);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--ec-primary);
+      box-shadow: 0 0 0 3px var(--ec-primary-glow);
+    }
+
+    .field-input-money {
+      padding-left: 28px;
+    }
+
+    .money-wrapper {
+      position: relative;
+    }
+
+    .money-wrapper::before {
+      content: '$';
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9375rem;
+      color: var(--ec-text-muted);
+      pointer-events: none;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field-code-ref {
+      font-size: 0.6875rem;
+      color: var(--ec-text-light);
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+    /* Radio pills */
+    .radio-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .radio-pill {
+      display: none;
+    }
+
+    .radio-pill + label {
+      display: inline-flex;
+      padding: 8px 16px;
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ec-text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .radio-pill + label:hover {
+      border-color: var(--ec-primary);
+      color: var(--ec-primary);
+    }
+
+    .radio-pill:checked + label {
+      background: var(--ec-primary-ghost);
+      border-color: var(--ec-primary);
+      color: var(--ec-primary);
+      font-weight: 600;
+    }
+
+    /* Number stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--ec-border);
+      background: var(--ec-surface);
+      font-size: 1.125rem;
+      color: var(--ec-text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .stepper-btn:hover {
+      border-color: var(--ec-primary);
+      color: var(--ec-primary);
+      background: var(--ec-primary-ghost);
+    }
+
+    .stepper-btn:active { transform: scale(0.95); }
+
+    .stepper-value {
+      font-family: var(--ec-font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      min-width: 40px;
+      text-align: center;
+    }
+
+    /* ============================================================
+       Calculate Button
+       ============================================================ */
+    .calc-button {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--ec-primary);
+      color: white;
+      border: none;
+      border-radius: var(--ec-radius-md);
+      font-family: var(--ec-font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 24px;
+    }
+
+    .calc-button:hover {
+      background: var(--ec-primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(42, 107, 90, 0.25);
+    }
+
+    .calc-button:active { transform: translateY(0); }
+
+    /* ============================================================
+       Results
+       ============================================================ */
+    .results-card {
+      background: var(--ec-surface);
+      border: 2px solid var(--ec-primary);
+      border-radius: var(--ec-radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      display: none;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .results-card.visible { display: block; }
+
+    .result-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-amount {
+      font-family: var(--ec-font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--ec-primary);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .result-label {
+      font-size: 0.875rem;
+      color: var(--ec-text-muted);
+      margin-top: 4px;
+    }
+
+    .result-disclaimer {
+      font-size: 0.75rem;
+      color: var(--ec-text-light);
+      text-align: center;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* Breakdown table */
+    .breakdown {
+      width: 100%;
+      margin: 20px 0;
+    }
+
+    .breakdown-section {
+      margin-bottom: 16px;
+    }
+
+    .breakdown-section-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ec-text-muted);
+      margin-bottom: 8px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--ec-border-light);
+    }
+
+    .breakdown-row:last-child { border-bottom: none; }
+
+    .breakdown-row-label {
+      color: var(--ec-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .breakdown-row-value {
+      font-family: var(--ec-font-mono);
+      font-weight: 600;
+      color: var(--ec-text);
+    }
+
+    .breakdown-row-value.deduction { color: var(--ec-urgent); }
+    .breakdown-row-value.deduction::before { content: '−'; }
+
+    .breakdown-row.total {
+      border-top: 2px solid var(--ec-border);
+      border-bottom: none;
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    .breakdown-row.total .breakdown-row-label {
+      font-weight: 700;
+      color: var(--ec-text);
+    }
+
+    .breakdown-row.total .breakdown-row-value {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .breakdown-code-ref {
+      font-size: 0.6875rem;
+      color: var(--ec-text-light);
+      font-style: italic;
+    }
+
+    .cap-warning {
+      display: none;
+      padding: 10px 14px;
+      background: var(--ec-warning-ghost);
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      color: #92400e;
+      margin: 12px 0;
+      line-height: 1.45;
+    }
+
+    .cap-warning.visible { display: block; }
+
+    .low-income-note {
+      display: none;
+      padding: 10px 14px;
+      background: var(--ec-primary-ghost);
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      color: var(--ec-primary);
+      margin: 12px 0;
+      line-height: 1.45;
+    }
+
+    .low-income-note.visible { display: block; }
+
+    /* ============================================================
+       CTA Banner
+       ============================================================ */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--ec-primary) 0%, var(--ec-primary-light) 100%);
+      border-radius: var(--ec-radius-lg);
+      padding: 32px;
+      text-align: center;
+      color: white;
+      margin: 32px 0;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--ec-font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cta-banner p {
+      font-size: 0.9375rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .cta-banner-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: white;
+      color: var(--ec-primary);
+      border-radius: var(--ec-radius-md);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-banner-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    /* ============================================================
+       FAQ Section
+       ============================================================ */
+    .faq-section {
+      margin: 40px 0;
+    }
+
+    .faq-section h2 {
+      font-family: var(--ec-font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--ec-border);
+      padding: 16px 0;
+    }
+
+    .faq-q {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--ec-text);
+      margin-bottom: 8px;
+    }
+
+    .faq-a {
+      font-size: 0.875rem;
+      color: var(--ec-text-muted);
+      line-height: 1.6;
+    }
+
+    .faq-code {
+      font-family: var(--ec-font-mono);
+      font-size: 0.8125rem;
+      background: var(--ec-primary-ghost);
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: var(--ec-primary);
+    }
+
+    /* ============================================================
+       Footer
+       ============================================================ */
+    .site-footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--ec-border);
+      font-size: 0.8125rem;
+      color: var(--ec-text-muted);
+    }
+
+    .site-footer a {
+      color: var(--ec-primary);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover { text-decoration: underline; }
+
+    .legal-disclaimer {
+      font-size: 0.75rem;
+      color: var(--ec-text-light);
+      max-width: 600px;
+      margin: 12px auto 0;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       Responsive
+       ============================================================ */
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 24px 16px 60px; }
+      .hero h1 { font-size: 1.5rem; }
+      .calc-card { padding: 20px; }
+      .results-card { padding: 20px; }
+      .result-amount { font-size: 2.25rem; }
+      .field-row { grid-template-columns: 1fr; gap: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <a href="https://evencase.com" class="site-logo">EvenCase <span>Tools</span></a>
+    <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=cs-calculator&utm_content=header"
+       class="header-cta">Try EvenCase Free →</a>
+  </header>
+
+  <div class="page-wrapper">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-badge">✅ Updated for 2026 — New $11,700 Cap</div>
+      <h1>Texas Child Support Calculator</h1>
+      <p>Calculate your estimated monthly child support using the official Texas Family Code guidelines. Free, instant, no login required.</p>
+    </section>
+
+    <!-- Step 1: Income -->
+    <div class="calc-card">
+      <div class="calc-card-title">
+        <span class="step-num">1</span> Your Income
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Employment Type</label>
+        <div class="radio-pills">
+          <input type="radio" name="empType" id="emp-employed" value="employed" class="radio-pill" checked>
+          <label for="emp-employed">Employed</label>
+          <input type="radio" name="empType" id="emp-self" value="self-employed" class="radio-pill">
+          <label for="emp-self">Self-Employed</label>
+        </div>
+      </div>
+
+      <div class="field-group" id="wage-group">
+        <label class="field-label" for="grossIncome">Gross Monthly Income</label>
+        <span class="field-hint">Before taxes — wages, salary, bonuses, overtime, tips</span>
+        <div class="money-wrapper">
+          <input type="number" id="grossIncome" class="field-input field-input-money"
+                 placeholder="5,000" min="0" step="100">
+        </div>
+        <div class="field-code-ref">TX Family Code §154.062</div>
+      </div>
+
+      <div class="field-group" id="se-group" style="display: none;">
+        <label class="field-label" for="seRevenue">Monthly Business Revenue</label>
+        <span class="field-hint">Total revenue before business expenses</span>
+        <div class="money-wrapper">
+          <input type="number" id="seRevenue" class="field-input field-input-money"
+                 placeholder="10,000" min="0" step="100">
+        </div>
+        <div class="field-group" style="margin-top: 12px;">
+          <label class="field-label" for="seExpenses">Monthly Business Expenses</label>
+          <span class="field-hint">Ordinary & necessary expenses (not depreciation)</span>
+          <div class="money-wrapper">
+            <input type="number" id="seExpenses" class="field-input field-input-money"
+                   placeholder="3,000" min="0" step="100">
+          </div>
+          <div class="field-code-ref">TX Family Code §154.065 — Depreciation is NOT deductible for child support</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="otherIncome">Other Monthly Income (optional)</label>
+        <span class="field-hint">Rental income, investments, retirement, Social Security, etc.</span>
+        <div class="money-wrapper">
+          <input type="number" id="otherIncome" class="field-input field-input-money"
+                 placeholder="0" min="0" step="50" value="0">
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Deductions -->
+    <div class="calc-card">
+      <div class="calc-card-title">
+        <span class="step-num">2</span> Deductions
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label" for="unionDues">Union Dues (monthly)</label>
+          <div class="money-wrapper">
+            <input type="number" id="unionDues" class="field-input field-input-money"
+                   placeholder="0" min="0" step="10" value="0">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="healthIns">Child's Health Insurance</label>
+          <span class="field-hint">Your cost for the child's coverage</span>
+          <div class="money-wrapper">
+            <input type="number" id="healthIns" class="field-input field-input-money"
+                   placeholder="0" min="0" step="10" value="0">
+          </div>
+        </div>
+      </div>
+      <div class="field-code-ref">TX Family Code §154.062(d) — Federal tax, Social Security (6.2%), and Medicare (1.45%) are calculated automatically.</div>
+    </div>
+
+    <!-- Step 3: Children -->
+    <div class="calc-card">
+      <div class="calc-card-title">
+        <span class="step-num">3</span> Children
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Children in This Case</label>
+        <span class="field-hint">How many children are involved in this support order?</span>
+        <div class="stepper">
+          <button class="stepper-btn" onclick="adjustStepper('childrenBeforeCourt', -1)">−</button>
+          <span class="stepper-value" id="childrenBeforeCourt">1</span>
+          <button class="stepper-btn" onclick="adjustStepper('childrenBeforeCourt', 1)">+</button>
+        </div>
+        <div class="field-code-ref">TX Family Code §154.125</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Other Children You Support</label>
+        <span class="field-hint">Children from other relationships you have a legal duty to support</span>
+        <div class="stepper">
+          <button class="stepper-btn" onclick="adjustStepper('otherChildren', -1)">−</button>
+          <span class="stepper-value" id="otherChildren">0</span>
+          <button class="stepper-btn" onclick="adjustStepper('otherChildren', 1)">+</button>
+        </div>
+        <div class="field-code-ref">TX Family Code §154.128 — Multiple family adjustment</div>
+      </div>
+    </div>
+
+    <!-- Calculate -->
+    <button class="calc-button" onclick="calculate()">Calculate Child Support</button>
+
+    <!-- Results -->
+    <div class="results-card" id="results">
+      <div class="result-header">
+        <div class="result-label">Estimated Monthly Child Support</div>
+        <div class="result-amount" id="resultAmount">$0</div>
+        <div class="result-disclaimer">Based on Texas Family Code §154.125 guidelines</div>
+      </div>
+
+      <div class="cap-warning" id="capWarning">
+        ⚠️ <strong>Income cap applied.</strong> Your net resources exceed the $11,700/month cap. Guideline support is calculated on $11,700. A court <em>may</em> order additional support above the cap if the child's proven needs require it. (§154.126)
+      </div>
+
+      <div class="low-income-note" id="lowIncomeNote">
+        📋 <strong>Low-income guidelines applied.</strong> Because net resources are below $1,000/month, the reduced percentage table under §154.125(c) applies.
+      </div>
+
+      <div class="breakdown" id="breakdown">
+        <div class="breakdown-section">
+          <div class="breakdown-section-title">Income</div>
+          <div class="breakdown-row">
+            <span class="breakdown-row-label">Gross Monthly Income</span>
+            <span class="breakdown-row-value" id="bkGross">$0</span>
+          </div>
+        </div>
+
+        <div class="breakdown-section">
+          <div class="breakdown-section-title">Deductions <span class="breakdown-code-ref">§154.062(d)</span></div>
+          <div class="breakdown-row">
+            <span class="breakdown-row-label">Federal Income Tax <span class="breakdown-code-ref">(single/1 exemption)</span></span>
+            <span class="breakdown-row-value deduction" id="bkFedTax">$0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-row-label">Social Security (6.2%)</span>
+            <span class="breakdown-row-value deduction" id="bkSS">$0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-row-label">Medicare (1.45%)</span>
+            <span class="breakdown-row-value deduction" id="bkMedicare">$0</span>
+          </div>
+          <div class="breakdown-row" id="bkUnionRow" style="display: none;">
+            <span class="breakdown-row-label">Union Dues</span>
+            <span class="breakdown-row-value deduction" id="bkUnion">$0</span>
+          </div>
+          <div class="breakdown-row" id="bkInsRow" style="display: none;">
+            <span class="breakdown-row-label">Child Health Insurance</span>
+            <span class="breakdown-row-value deduction" id="bkIns">$0</span>
+          </div>
+        </div>
+
+        <div class="breakdown-section">
+          <div class="breakdown-section-title">Calculation <span class="breakdown-code-ref">§154.125</span></div>
+          <div class="breakdown-row total">
+            <span class="breakdown-row-label">Net Monthly Resources</span>
+            <span class="breakdown-row-value" id="bkNet">$0</span>
+          </div>
+          <div class="breakdown-row">
+            <span class="breakdown-row-label">Guideline Percentage</span>
+            <span class="breakdown-row-value" id="bkPct">20%</span>
+          </div>
+          <div class="breakdown-row total" style="border-top-color: var(--ec-primary);">
+            <span class="breakdown-row-label">Monthly Child Support</span>
+            <span class="breakdown-row-value" id="bkSupport" style="color: var(--ec-primary); font-size: 1.125rem;">$0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+      <h2>Going through a family law case?</h2>
+      <p>EvenCase gives you personalized deadlines, document checklists, and hearing prep guides — all based on Texas law. Built for people navigating the court system without an attorney.</p>
+      <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=cs-calculator&utm_content=results-cta"
+         class="cta-banner-btn">Get Started Free →</a>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">How is child support calculated in Texas?</div>
+        <div class="faq-a">Texas uses a percentage-of-income model defined in <span class="faq-code">§154.125</span>. The court takes the obligor's gross monthly income, subtracts specific deductions (federal tax, Social Security, Medicare, union dues, and the child's health insurance), then applies a guideline percentage: 20% for one child, 25% for two, 30% for three, and so on.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What is the 2026 income cap?</div>
+        <div class="faq-a">As of September 1, 2025, the net resources cap is <strong>$11,700/month</strong>. Guideline percentages only apply up to this amount. For income above the cap, a court may order additional support, but the requesting party must prove the child's needs require it. (<span class="faq-code">§154.126</span>)</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What if I have children from another relationship?</div>
+        <div class="faq-a">Texas adjusts the guideline percentage downward when you have a legal duty to support children in other households. For example, with 1 child before the court and 1 other child, the rate drops from 20% to 17.50%. See <span class="faq-code">§154.128</span> for the full table.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is this calculator legally binding?</div>
+        <div class="faq-a">No. This calculator provides an <em>estimate</em> based on the standard Texas Family Code guidelines. A judge may deviate from these guidelines based on the child's best interest, special needs, shared custody arrangements, and other factors listed in <span class="faq-code">§154.123</span>. Always consult with an attorney for legal advice.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How is self-employment income calculated?</div>
+        <div class="faq-a">For self-employed parents, gross income equals total business revenue minus ordinary and necessary business expenses. Importantly, depreciation and personal expenses disguised as business costs are <strong>not</strong> deductible. Courts often look beyond tax returns and may average income over 3-5 years. (<span class="faq-code">§154.065</span>)</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <a href="https://evencase.com">EvenCase</a> · Free legal tools for self-represented litigants
+    <div class="legal-disclaimer">
+      This calculator provides estimates only and does not constitute legal advice. Results are based on the standard guidelines in Texas Family Code Chapter 154. Actual support amounts may vary based on judicial discretion, deviation factors, and individual circumstances. Consult a licensed attorney for advice specific to your situation.
+    </div>
+  </footer>
+
+  <script defer>
+    // ============================================================
+    // Texas Child Support Calculator — Core Logic
+    // ============================================================
+
+    // Guideline percentages: §154.125
+    const STANDARD_PCT = [0, 0.20, 0.25, 0.30, 0.35, 0.40, 0.40, 0.40];
+    const LOW_INCOME_PCT = [0, 0.15, 0.20, 0.25, 0.30, 0.35, 0.35, 0.35];
+
+    // Multiple family table: §154.128-129
+    // multiFamilyPct[otherChildren][childrenBeforeCourt]
+    const MULTI_FAMILY = {
+      0: [0, 0.2000, 0.2500, 0.3000, 0.3500, 0.4000, 0.4000, 0.4000],
+      1: [0, 0.1750, 0.2250, 0.2738, 0.3220, 0.3733, 0.3771, 0.3800],
+      2: [0, 0.1600, 0.2063, 0.2520, 0.3033, 0.3543, 0.3600, 0.3644],
+      3: [0, 0.1475, 0.1900, 0.2400, 0.2900, 0.3400, 0.3467, 0.3520],
+      4: [0, 0.1360, 0.1833, 0.2314, 0.2800, 0.3289, 0.3360, 0.3418],
+      5: [0, 0.1333, 0.1786, 0.2250, 0.2722, 0.3200, 0.3273, 0.3333],
+      6: [0, 0.1314, 0.1750, 0.2200, 0.2660, 0.3127, 0.3200, 0.3262],
+      7: [0, 0.1300, 0.1722, 0.2160, 0.2609, 0.3067, 0.3138, 0.3200],
+    };
+
+    // Net resources cap (as of Sept 1, 2025)
+    const NET_RESOURCES_CAP = 11700;
+
+    // Low-income threshold
+    const LOW_INCOME_THRESHOLD = 1000;
+
+    // 2026 federal tax brackets (single, standard deduction $15,700)
+    const STD_DEDUCTION = 15700;
+    const TAX_BRACKETS = [
+      { limit: 11925, rate: 0.10 },
+      { limit: 48475, rate: 0.12 },
+      { limit: 103350, rate: 0.22 },
+      { limit: 197300, rate: 0.24 },
+      { limit: 250525, rate: 0.32 },
+      { limit: 626350, rate: 0.35 },
+      { limit: Infinity, rate: 0.37 },
+    ];
+
+    // ── Employment type toggle ──
+    document.querySelectorAll('input[name="empType"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        const isSelf = radio.value === 'self-employed';
+        document.getElementById('wage-group').style.display = isSelf ? 'none' : '';
+        document.getElementById('se-group').style.display = isSelf ? '' : 'none';
+      });
+    });
+
+    // ── Stepper ──
+    function adjustStepper(id, delta) {
+      const el = document.getElementById(id);
+      const current = parseInt(el.textContent);
+      const min = id === 'childrenBeforeCourt' ? 1 : 0;
+      const max = 7;
+      el.textContent = Math.max(min, Math.min(max, current + delta));
+    }
+
+    // ── Federal tax calculation (single, 1 exemption, standard deduction) ──
+    function calcFederalTax(annualGross) {
+      const taxable = Math.max(0, annualGross - STD_DEDUCTION);
+      let tax = 0;
+      let prev = 0;
+      for (const bracket of TAX_BRACKETS) {
+        if (taxable <= prev) break;
+        const inBracket = Math.min(taxable, bracket.limit) - prev;
+        tax += inBracket * bracket.rate;
+        prev = bracket.limit;
+      }
+      return tax / 12; // monthly
+    }
+
+    // ── Format currency ──
+    function fmt(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+
+    // ── Main calculation ──
+    function calculate() {
+      const empType = document.querySelector('input[name="empType"]:checked').value;
+
+      // Gross income
+      let gross;
+      if (empType === 'self-employed') {
+        const revenue = parseFloat(document.getElementById('seRevenue').value) || 0;
+        const expenses = parseFloat(document.getElementById('seExpenses').value) || 0;
+        gross = Math.max(0, revenue - expenses);
+      } else {
+        gross = parseFloat(document.getElementById('grossIncome').value) || 0;
+      }
+
+      const otherIncome = parseFloat(document.getElementById('otherIncome').value) || 0;
+      const totalGross = gross + otherIncome;
+
+      // Deductions
+      const fedTax = calcFederalTax(totalGross * 12);
+      const ssTax = totalGross * 0.062;
+      const medicare = totalGross * 0.0145;
+      const unionDues = parseFloat(document.getElementById('unionDues').value) || 0;
+      const healthIns = parseFloat(document.getElementById('healthIns').value) || 0;
+
+      const totalDeductions = fedTax + ssTax + medicare + unionDues + healthIns;
+      let netResources = Math.max(0, totalGross - totalDeductions);
+
+      // Cap check
+      const capApplied = netResources > NET_RESOURCES_CAP;
+      const netForCalc = capApplied ? NET_RESOURCES_CAP : netResources;
+
+      // Children
+      const childrenBeforeCourt = Math.min(7, parseInt(document.getElementById('childrenBeforeCourt').textContent));
+      const otherChildren = Math.min(7, parseInt(document.getElementById('otherChildren').textContent));
+
+      // Low-income check
+      const isLowIncome = netForCalc < LOW_INCOME_THRESHOLD;
+
+      // Get percentage
+      let pct;
+      if (otherChildren > 0) {
+        const otherKey = Math.min(7, otherChildren);
+        pct = MULTI_FAMILY[otherKey][childrenBeforeCourt];
+      } else if (isLowIncome) {
+        pct = LOW_INCOME_PCT[childrenBeforeCourt];
+      } else {
+        pct = STANDARD_PCT[childrenBeforeCourt];
+      }
+
+      const support = netForCalc * pct;
+
+      // ── Render results ──
+      const results = document.getElementById('results');
+      results.classList.add('visible');
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      document.getElementById('resultAmount').textContent = fmt(support);
+      document.getElementById('bkGross').textContent = fmt(totalGross);
+      document.getElementById('bkFedTax').textContent = fmt(fedTax);
+      document.getElementById('bkSS').textContent = fmt(ssTax);
+      document.getElementById('bkMedicare').textContent = fmt(medicare);
+      document.getElementById('bkNet').textContent = fmt(netResources);
+      document.getElementById('bkPct').textContent = (pct * 100).toFixed(2) + '%';
+      document.getElementById('bkSupport').textContent = fmt(support);
+
+      // Union dues row
+      const unionRow = document.getElementById('bkUnionRow');
+      if (unionDues > 0) {
+        unionRow.style.display = '';
+        document.getElementById('bkUnion').textContent = fmt(unionDues);
+      } else {
+        unionRow.style.display = 'none';
+      }
+
+      // Insurance row
+      const insRow = document.getElementById('bkInsRow');
+      if (healthIns > 0) {
+        insRow.style.display = '';
+        document.getElementById('bkIns').textContent = fmt(healthIns);
+      } else {
+        insRow.style.display = 'none';
+      }
+
+      // Cap warning
+      const capEl = document.getElementById('capWarning');
+      capApplied ? capEl.classList.add('visible') : capEl.classList.remove('visible');
+
+      // Low-income note
+      const lowEl = document.getElementById('lowIncomeNote');
+      isLowIncome && otherChildren === 0 ? lowEl.classList.add('visible') : lowEl.classList.remove('visible');
+    }
+  </script>
+</body>
+</html>
