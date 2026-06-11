@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Free Texas Parenting Plan Builder (2026) | EvenCase</title>
+  <meta name="description" content="Build a Texas Standard Possession Order schedule in minutes. See your exact custody calendar, holiday rotation, and summer dates. Free, instant, no login.">
+  <link rel="canonical" href="https://tools.evencase.com/parenting-plan-builder">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Texas Parenting Plan Builder (2026) | EvenCase">
+  <meta property="og:description" content="Generate your Texas custody schedule based on the Standard Possession Order. Visual calendar, holiday rotation, summer dates.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Texas Parenting Plan Builder",
+    "description": "Build a Texas Standard Possession Order schedule with visual calendar and holiday rotation.",
+    "url": "https://tools.evencase.com/parenting-plan-builder",
+    "applicationCategory": "Legal",
+    "operatingSystem": "Any (Web Browser)",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "EvenCase", "url": "https://evencase.com" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the Standard Possession Order in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Standard Possession Order (SPO) is the default custody schedule in Texas for the noncustodial parent. It includes the 1st, 3rd, and 5th weekends of each month, Thursday evenings during the school year, alternating holidays, and 30 days of summer possession. It's defined in Texas Family Code §153.312."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the Expanded Standard Possession Order?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The Expanded SPO (§153.317) is now the presumptive default for parents within 50 miles of each other. Instead of clock-based times (6 PM Friday to 6 PM Sunday), it uses school-based times (Friday school dismissal to Monday school resumption), giving the noncustodial parent significantly more time — roughly 62 hours per weekend vs 48."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the holiday rotation work in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas alternates major holidays by odd and even years. In odd years, the noncustodial parent gets Thanksgiving and Christmas Part 2. In even years, they get Spring Break and Christmas Part 1. Mother's Day always goes to the mother and Father's Day always goes to the father, regardless of the regular schedule."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --ec-primary: #2a6b5a;
+      --ec-primary-light: #3a8b72;
+      --ec-primary-ghost: rgba(42, 107, 90, 0.08);
+      --ec-primary-glow: rgba(42, 107, 90, 0.15);
+      --ec-accent: #e76f51;
+
+      --ec-bg: #f8f7f4;
+      --ec-surface: #ffffff;
+      --ec-border: #e5e7eb;
+      --ec-border-light: #f0f0ee;
+
+      --ec-text: #1a1a1a;
+      --ec-text-muted: #6b7280;
+      --ec-text-light: #9ca3af;
+
+      --ec-success: #16a34a;
+      --ec-success-ghost: rgba(22, 163, 74, 0.08);
+      --ec-warning: #f59e0b;
+      --ec-warning-ghost: rgba(245, 158, 11, 0.08);
+
+      --ec-parent-a: #2a6b5a;
+      --ec-parent-a-ghost: rgba(42, 107, 90, 0.12);
+      --ec-parent-b: #7c3aed;
+      --ec-parent-b-ghost: rgba(124, 58, 237, 0.12);
+      --ec-holiday: #e76f51;
+      --ec-holiday-ghost: rgba(231, 111, 81, 0.12);
+
+      --ec-radius-sm: 6px;
+      --ec-radius-md: 10px;
+      --ec-radius-lg: 14px;
+
+      --ec-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ec-font-mono: 'SF Mono', 'Fira Code', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--ec-font);
+      background: var(--ec-bg);
+      color: var(--ec-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .site-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--ec-border);
+      background: var(--ec-surface);
+    }
+
+    .site-logo {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--ec-primary);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .site-logo span { color: var(--ec-text-muted); font-weight: 400; }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--ec-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .header-cta:hover { background: var(--ec-primary-light); }
+
+    /* Layout */
+    .page-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      background: var(--ec-success-ghost);
+      color: var(--ec-success);
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.0625rem;
+      color: var(--ec-text-muted);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Card */
+    .card {
+      background: var(--ec-surface);
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card-title {
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--ec-primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Fields */
+    .field-group { margin-bottom: 20px; }
+    .field-label { display: block; font-size: 0.8125rem; font-weight: 600; margin-bottom: 6px; }
+    .field-hint { display: block; font-size: 0.75rem; color: var(--ec-text-muted); margin-bottom: 6px; }
+    .field-code { font-size: 0.6875rem; color: var(--ec-text-light); margin-top: 4px; font-style: italic; }
+
+    .field-input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-sm);
+      font-family: var(--ec-font);
+      font-size: 0.9375rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field-input:focus {
+      border-color: var(--ec-primary);
+      box-shadow: 0 0 0 3px var(--ec-primary-glow);
+    }
+
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    /* Radio pills */
+    .radio-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .radio-pill { display: none; }
+    .radio-pill + label {
+      display: inline-flex;
+      padding: 8px 16px;
+      border: 1px solid var(--ec-border);
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ec-text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .radio-pill + label:hover { border-color: var(--ec-primary); color: var(--ec-primary); }
+    .radio-pill:checked + label {
+      background: var(--ec-primary-ghost);
+      border-color: var(--ec-primary);
+      color: var(--ec-primary);
+      font-weight: 600;
+    }
+
+    /* Stepper */
+    .stepper { display: flex; align-items: center; gap: 12px; }
+    .stepper-btn {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--ec-border);
+      background: var(--ec-surface);
+      font-size: 1.125rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .stepper-btn:hover { border-color: var(--ec-primary); color: var(--ec-primary); background: var(--ec-primary-ghost); }
+    .stepper-value { font-size: 1.5rem; font-weight: 700; min-width: 40px; text-align: center; }
+
+    /* Button */
+    .calc-button {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--ec-primary);
+      color: white;
+      border: none;
+      border-radius: var(--ec-radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 24px;
+    }
+    .calc-button:hover {
+      background: var(--ec-primary-light);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(42, 107, 90, 0.25);
+    }
+
+    /* Results */
+    .results-card {
+      background: var(--ec-surface);
+      border: 2px solid var(--ec-primary);
+      border-radius: var(--ec-radius-lg);
+      padding: 32px;
+      margin-bottom: 24px;
+      display: none;
+      animation: slideUp 0.3s ease;
+    }
+    .results-card.visible { display: block; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Schedule Summary */
+    .schedule-summary {
+      margin-bottom: 24px;
+    }
+
+    .schedule-summary h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .schedule-type-badge {
+      display: inline-flex;
+      padding: 4px 12px;
+      background: var(--ec-primary-ghost);
+      color: var(--ec-primary);
+      border-radius: 20px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Time Split */
+    .time-split {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0;
+      padding: 16px;
+      background: var(--ec-bg);
+      border-radius: var(--ec-radius-md);
+    }
+
+    .time-bar {
+      flex: 1;
+      height: 12px;
+      border-radius: 6px;
+      background: var(--ec-parent-b-ghost);
+      overflow: hidden;
+    }
+
+    .time-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: var(--ec-parent-a);
+      transition: width 0.5s ease;
+    }
+
+    .time-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      margin-top: 8px;
+    }
+
+    .time-label { display: flex; align-items: center; gap: 6px; }
+    .time-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .time-dot.parent-a { background: var(--ec-parent-a); }
+    .time-dot.parent-b { background: var(--ec-parent-b); }
+
+    /* Schedule Table */
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    .schedule-table th {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ec-text-muted);
+      text-align: left;
+      padding: 8px 0;
+      border-bottom: 2px solid var(--ec-border);
+    }
+
+    .schedule-table td {
+      font-size: 0.875rem;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--ec-border-light);
+    }
+
+    .schedule-table td:last-child {
+      text-align: right;
+      color: var(--ec-text-muted);
+      font-size: 0.8125rem;
+    }
+
+    .schedule-table .parent-tag {
+      display: inline-flex;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .parent-tag.parent-a { background: var(--ec-parent-a-ghost); color: var(--ec-parent-a); }
+    .parent-tag.parent-b { background: var(--ec-parent-b-ghost); color: var(--ec-parent-b); }
+
+    /* Holiday Table */
+    .holiday-section { margin: 24px 0; }
+    .holiday-section h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .holiday-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+    }
+
+    .holiday-item {
+      padding: 10px 14px;
+      border-radius: var(--ec-radius-sm);
+      font-size: 0.8125rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .holiday-item.parent-a-bg { background: var(--ec-parent-a-ghost); }
+    .holiday-item.parent-b-bg { background: var(--ec-parent-b-ghost); }
+
+    .holiday-name { font-weight: 600; }
+    .holiday-who { font-size: 0.75rem; color: var(--ec-text-muted); }
+
+    /* Summer Section */
+    .summer-info {
+      padding: 16px;
+      background: var(--ec-warning-ghost);
+      border-radius: var(--ec-radius-md);
+      margin: 16px 0;
+    }
+
+    .summer-info h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #92400e;
+    }
+
+    .summer-info p {
+      font-size: 0.8125rem;
+      color: #92400e;
+      line-height: 1.5;
+    }
+
+    .summer-info .deadline {
+      font-weight: 600;
+      display: block;
+      margin-top: 6px;
+    }
+
+    /* Under-3 Warning */
+    .under3-warning {
+      display: none;
+      padding: 20px;
+      background: var(--ec-warning-ghost);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: var(--ec-radius-md);
+      margin: 16px 0;
+    }
+    .under3-warning.visible { display: block; }
+    .under3-warning h4 { font-size: 0.9375rem; font-weight: 700; color: #92400e; margin-bottom: 8px; }
+    .under3-warning p { font-size: 0.8125rem; color: #92400e; line-height: 1.5; margin-bottom: 8px; }
+    .step-up-list { list-style: none; padding: 0; }
+    .step-up-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.15);
+      font-size: 0.8125rem;
+      color: #92400e;
+    }
+    .step-up-list li strong { display: block; font-size: 0.875rem; }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--ec-primary) 0%, var(--ec-primary-light) 100%);
+      border-radius: var(--ec-radius-lg);
+      padding: 32px;
+      text-align: center;
+      color: white;
+      margin: 32px 0;
+    }
+    .cta-banner h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .cta-banner p { font-size: 0.9375rem; opacity: 0.9; margin-bottom: 20px; }
+    .cta-banner-btn {
+      display: inline-flex;
+      padding: 12px 28px;
+      background: white;
+      color: var(--ec-primary);
+      border-radius: var(--ec-radius-md);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .cta-banner-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+
+    /* FAQ */
+    .faq-section { margin: 40px 0; }
+    .faq-section h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; }
+    .faq-item { border-bottom: 1px solid var(--ec-border); padding: 16px 0; }
+    .faq-q { font-weight: 600; font-size: 0.9375rem; margin-bottom: 8px; }
+    .faq-a { font-size: 0.875rem; color: var(--ec-text-muted); line-height: 1.6; }
+    .faq-code {
+      font-family: var(--ec-font-mono); font-size: 0.8125rem;
+      background: var(--ec-primary-ghost); padding: 1px 5px; border-radius: 3px; color: var(--ec-primary);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 32px 20px;
+      border-top: 1px solid var(--ec-border);
+      font-size: 0.8125rem;
+      color: var(--ec-text-muted);
+    }
+    .site-footer a { color: var(--ec-primary); text-decoration: none; }
+    .legal-disclaimer {
+      font-size: 0.75rem; color: var(--ec-text-light);
+      max-width: 600px; margin: 12px auto 0; line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 24px 16px 60px; }
+      .hero h1 { font-size: 1.5rem; }
+      .card { padding: 20px; }
+      .results-card { padding: 20px; }
+      .field-row { grid-template-columns: 1fr; }
+      .holiday-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="https://evencase.com" class="site-logo">EvenCase <span>Tools</span></a>
+    <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=parenting-plan&utm_content=header"
+       class="header-cta">Try EvenCase Free →</a>
+  </header>
+
+  <div class="page-wrapper">
+    <section class="hero">
+      <div class="hero-badge">📋 Based on TX Family Code §153.312–317</div>
+      <h1>Texas Parenting Plan Builder</h1>
+      <p>See your exact Standard Possession Order schedule — weekends, holidays, and summer — based on Texas law. Free, instant, no login.</p>
+    </section>
+
+    <!-- Step 1: Children -->
+    <div class="card">
+      <div class="card-title"><span class="step-num">1</span> Children</div>
+      <div class="field-group">
+        <label class="field-label">Youngest Child's Age</label>
+        <span class="field-hint">The Standard Possession Order does not apply to children under 3 (§153.254)</span>
+        <div class="stepper">
+          <button class="stepper-btn" onclick="adjustStepper('childAge', -1)">−</button>
+          <span class="stepper-value" id="childAge">5</span>
+          <button class="stepper-btn" onclick="adjustStepper('childAge', 1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Distance -->
+    <div class="card">
+      <div class="card-title"><span class="step-num">2</span> Distance Between Parents</div>
+      <div class="field-group">
+        <label class="field-label">Approximate Miles Apart</label>
+        <span class="field-hint">This determines your schedule type — different rules apply over 100 miles</span>
+        <div class="radio-pills">
+          <input type="radio" name="distance" id="dist-close" value="close" class="radio-pill" checked>
+          <label for="dist-close">Under 50 miles</label>
+          <input type="radio" name="distance" id="dist-mid" value="mid" class="radio-pill">
+          <label for="dist-mid">50–100 miles</label>
+          <input type="radio" name="distance" id="dist-far" value="far" class="radio-pill">
+          <label for="dist-far">Over 100 miles</label>
+        </div>
+        <div class="field-code">§153.312 (≤100 mi) · §153.313 (>100 mi) · §153.317 (Expanded SPO)</div>
+      </div>
+    </div>
+
+    <!-- Step 3: Role -->
+    <div class="card">
+      <div class="card-title"><span class="step-num">3</span> Your Role</div>
+      <div class="field-group">
+        <label class="field-label">Which parent are you?</label>
+        <span class="field-hint">The "custodial" parent is the one the child lives with primarily</span>
+        <div class="radio-pills">
+          <input type="radio" name="role" id="role-nc" value="noncustodial" class="radio-pill" checked>
+          <label for="role-nc">Noncustodial Parent</label>
+          <input type="radio" name="role" id="role-c" value="custodial" class="radio-pill">
+          <label for="role-c">Custodial Parent</label>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label class="field-label">Your Gender</label>
+          <span class="field-hint">Used for Mother's/Father's Day assignment</span>
+          <div class="radio-pills">
+            <input type="radio" name="gender" id="gender-m" value="male" class="radio-pill" checked>
+            <label for="gender-m">Father</label>
+            <input type="radio" name="gender" id="gender-f" value="female" class="radio-pill">
+            <label for="gender-f">Mother</label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Current Year</label>
+          <span class="field-hint">Holidays alternate odd/even years</span>
+          <select class="field-input" id="year">
+            <option value="2026" selected>2026 (Even)</option>
+            <option value="2027">2027 (Odd)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-button" onclick="generatePlan()">Generate My Schedule</button>
+
+    <!-- Results -->
+    <div class="results-card" id="results">
+      <div class="schedule-summary" id="scheduleSummary"></div>
+      <div class="under3-warning" id="under3Warning">
+        <h4>⚠️ Modified Schedule Required for Children Under 3</h4>
+        <p>The Standard Possession Order does <strong>not apply</strong> to children under 3 years old (§153.254). Instead, the court must render an individualized order. Here's a typical step-up schedule:</p>
+        <ul class="step-up-list">
+          <li><strong>Phase 1 (0–12 months)</strong> 3 visits per week, 3–4 hours each, no overnights</li>
+          <li><strong>Phase 2 (12–24 months)</strong> Add 1 overnight per week</li>
+          <li><strong>Phase 3 (24–36 months)</strong> Add weekend overnights</li>
+          <li><strong>Phase 4 (36+ months)</strong> Transition to Standard/Expanded Possession Order</li>
+        </ul>
+        <p>The court must also enter a <strong>prospective order</strong> that automatically takes effect on the child's 3rd birthday, typically transitioning to the SPO.</p>
+      </div>
+      <div id="scheduleDetails"></div>
+      <div id="holidayDetails"></div>
+      <div id="summerDetails"></div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+      <h2>Need help with your family law case?</h2>
+      <p>EvenCase gives you personalized deadlines, document checklists, and hearing prep — all based on Texas law. Built for people navigating divorce and custody without an attorney.</p>
+      <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=parenting-plan&utm_content=results-cta"
+         class="cta-banner-btn">Get Started Free →</a>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">What is the Standard Possession Order?</div>
+        <div class="faq-a">The Standard Possession Order (SPO) is the default custody schedule in Texas defined in <span class="faq-code">§153.312</span>. It gives the noncustodial parent the 1st, 3rd, and 5th weekends of each month, Thursday evenings during the school year, alternating holidays, and 30 days of summer possession.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What's the difference between Standard and Expanded SPO?</div>
+        <div class="faq-a">The Expanded SPO (<span class="faq-code">§153.317</span>) uses school dismissal/resumption times instead of fixed clock times. Weekends run from Friday school dismissal to Monday school resumption (~62 hours vs ~48). Thursdays become overnight — school dismissal Thursday to school Friday. It's the <strong>presumptive default</strong> for parents within 50 miles.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What if the parents live more than 100 miles apart?</div>
+        <div class="faq-a">Under <span class="faq-code">§153.313</span>, the schedule changes: no Thursday visits, the noncustodial parent can choose either the 1st/3rd/5th weekends or one weekend per month (with 14 days notice), summer extends to 42 days instead of 30, and the noncustodial parent gets <em>every</em> Spring Break.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can parents agree to a different schedule?</div>
+        <div class="faq-a">Yes. Under <span class="faq-code">§153.311</span>, parents can agree to any schedule that serves the child's best interest. The SPO is the <em>fallback</em> — it applies when the parents can't agree or the court needs a default. Many parents modify the SPO to better fit their work schedules or the child's activities.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What happens with children under 3?</div>
+        <div class="faq-a">The SPO does <strong>not apply</strong> to children under 3 (<span class="faq-code">§153.254</span>). The court must create an individualized schedule considering the child's developmental needs, who provided primary care, and each parent's availability. Courts typically use a phased "step-up" plan that gradually increases time with the noncustodial parent.</div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a href="https://evencase.com">EvenCase</a> · Free legal tools for self-represented litigants
+    <div class="legal-disclaimer">
+      This tool provides general information about the Texas Standard Possession Order and does not constitute legal advice. Actual custody schedules may vary based on court orders, modifications, and individual circumstances. Consult a licensed attorney for advice specific to your situation.
+    </div>
+  </footer>
+
+  <script defer>
+    // ── Stepper ──
+    function adjustStepper(id, delta) {
+      const el = document.getElementById(id);
+      const current = parseInt(el.textContent);
+      const min = id === 'childAge' ? 0 : 0;
+      const max = 17;
+      el.textContent = Math.max(min, Math.min(max, current + delta));
+    }
+
+    function generatePlan() {
+      const childAge = parseInt(document.getElementById('childAge').textContent);
+      const distance = document.querySelector('input[name="distance"]:checked').value;
+      const role = document.querySelector('input[name="role"]:checked').value;
+      const gender = document.querySelector('input[name="gender"]:checked').value;
+      const year = parseInt(document.getElementById('year').value);
+      const isEvenYear = year % 2 === 0;
+      const isNoncustodial = role === 'noncustodial';
+
+      const results = document.getElementById('results');
+      results.classList.add('visible');
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Under-3 warning
+      const under3 = document.getElementById('under3Warning');
+      if (childAge < 3) {
+        under3.classList.add('visible');
+        document.getElementById('scheduleDetails').innerHTML = '';
+        document.getElementById('holidayDetails').innerHTML = '';
+        document.getElementById('summerDetails').innerHTML = '';
+        document.getElementById('scheduleSummary').innerHTML = `
+          <div class="schedule-type-badge">⚠️ Modified Schedule Required</div>
+          <h3>Children under 3 require an individualized order</h3>
+          <p style="font-size: 0.875rem; color: var(--ec-text-muted);">
+            The Standard Possession Order does not apply to children under 3. See the step-up schedule below for a typical approach used by Texas courts.
+          </p>
+        `;
+        return;
+      }
+      under3.classList.remove('visible');
+
+      // Determine schedule type
+      let scheduleType, weekendLabel, thursdayLabel, summerDays;
+      const isFar = distance === 'far';
+      const isClose = distance === 'close';
+
+      if (isFar) {
+        scheduleType = 'Long-Distance SPO (>100 miles)';
+        weekendLabel = '1st, 3rd & 5th weekends (or 1 weekend/month with 14 days notice)';
+        thursdayLabel = 'No Thursday visits';
+        summerDays = 42;
+      } else if (isClose) {
+        scheduleType = 'Expanded Standard Possession Order';
+        weekendLabel = '1st, 3rd & 5th weekends — Friday school dismissal → Monday school resumption';
+        thursdayLabel = 'Every Thursday — school dismissal → Friday school resumption (overnight)';
+        summerDays = 30;
+      } else {
+        scheduleType = 'Standard Possession Order';
+        weekendLabel = '1st, 3rd & 5th weekends — Friday 6:00 PM → Sunday 6:00 PM';
+        thursdayLabel = 'Every Thursday — 6:00 PM → 8:00 PM (school year)';
+        summerDays = 30;
+      }
+
+      // Approximate parenting time %
+      let ncPercent;
+      if (isFar) {
+        ncPercent = 25; // less regular time, more summer
+      } else if (isClose) {
+        ncPercent = 43; // ESPO gives significantly more
+      } else {
+        ncPercent = 35; // standard SPO
+      }
+
+      const custPercent = 100 - ncPercent;
+      const yourPercent = isNoncustodial ? ncPercent : custPercent;
+      const otherPercent = isNoncustodial ? custPercent : ncPercent;
+
+      // Summary
+      document.getElementById('scheduleSummary').innerHTML = `
+        <div class="schedule-type-badge">${scheduleType}</div>
+        <h3>Your Possession Schedule for ${year}</h3>
+        
+        <div class="time-split">
+          <div style="flex: 1;">
+            <div class="time-bar">
+              <div class="time-bar-fill" style="width: ${yourPercent}%"></div>
+            </div>
+            <div class="time-labels">
+              <span class="time-label"><span class="time-dot parent-a"></span> You: ~${yourPercent}%</span>
+              <span class="time-label"><span class="time-dot parent-b"></span> Other Parent: ~${otherPercent}%</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Regular Schedule
+      const ncLabel = isNoncustodial ? 'You' : 'Other Parent';
+      const cLabel = isNoncustodial ? 'Other Parent' : 'You';
+      const ncTag = isNoncustodial ? 'parent-a' : 'parent-b';
+      const cTag = isNoncustodial ? 'parent-b' : 'parent-a';
+
+      let scheduleHTML = `
+        <h4 style="font-size: 0.875rem; font-weight: 700; margin-bottom: 12px;">📅 Regular Recurring Schedule</h4>
+        <table class="schedule-table">
+          <thead>
+            <tr><th>Period</th><th>Schedule</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="parent-tag ${ncTag}">${ncLabel}</span> Weekends</td>
+              <td>${weekendLabel}</td>
+            </tr>
+            <tr>
+              <td><span class="parent-tag ${ncTag}">${ncLabel}</span> Thursdays</td>
+              <td>${thursdayLabel}</td>
+            </tr>
+            <tr>
+              <td><span class="parent-tag ${cTag}">${cLabel}</span> Remaining Time</td>
+              <td>All other days and times</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+      document.getElementById('scheduleDetails').innerHTML = scheduleHTML;
+
+      // Holidays
+      // In ODD years: NC gets Thanksgiving, Christmas Part 2
+      // In EVEN years: NC gets Spring Break, Christmas Part 1
+      const isOdd = !isEvenYear;
+
+      const holidays = [
+        {
+          name: 'Thanksgiving',
+          ncGets: isOdd,
+          times: 'School dismissal day 6 PM → Sunday 6 PM',
+        },
+        {
+          name: 'Christmas Part 1',
+          ncGets: isEvenYear,
+          times: 'School dismissal 6 PM → Dec 28 Noon',
+        },
+        {
+          name: 'Christmas Part 2',
+          ncGets: isOdd,
+          times: 'Dec 28 Noon → Day before school resumes 6 PM',
+        },
+        {
+          name: 'Spring Break',
+          ncGets: isFar ? true : isEvenYear,
+          times: 'School dismissal 6 PM → Day before school resumes 6 PM',
+          note: isFar ? 'Every year (>100 mi)' : null,
+        },
+      ];
+
+      // Fixed holidays
+      const isMother = gender === 'female';
+      const fixedHolidays = [
+        {
+          name: "Mother's Day Weekend",
+          youGet: isMother,
+          times: 'Friday 6 PM → Sunday 6 PM',
+        },
+        {
+          name: "Father's Day Weekend",
+          youGet: !isMother,
+          times: 'Friday 6 PM → Sunday 6 PM',
+        },
+        {
+          name: "Child's Birthday",
+          youGet: null, // conditional
+          times: 'Non-possessing parent: 6 PM → 8 PM',
+        },
+      ];
+
+      let holidayHTML = `
+        <div class="holiday-section">
+          <h4>🎄 Holiday Rotation — ${year}</h4>
+          <div class="holiday-grid">
+      `;
+
+      holidays.forEach(h => {
+        const youGet = isNoncustodial ? h.ncGets : !h.ncGets;
+        const bgClass = youGet ? 'parent-a-bg' : 'parent-b-bg';
+        const who = youGet ? 'You' : 'Other Parent';
+        holidayHTML += `
+          <div class="holiday-item ${bgClass}">
+            <span class="holiday-name">${h.name}</span>
+            <span class="holiday-who">${who}${h.note ? ' · ' + h.note : ''}</span>
+          </div>
+        `;
+      });
+
+      holidayHTML += '</div><div style="margin-top: 16px;"><strong style="font-size: 0.8125rem;">Fixed Holidays (every year):</strong><div class="holiday-grid" style="margin-top: 8px;">';
+
+      fixedHolidays.forEach(h => {
+        let youGet, who;
+        if (h.youGet === null) {
+          youGet = true;
+          who = 'Both (non-possessing gets 2 hrs)';
+        } else {
+          youGet = h.youGet;
+          who = youGet ? 'You (always)' : 'Other Parent (always)';
+        }
+        const bgClass = youGet ? 'parent-a-bg' : 'parent-b-bg';
+        holidayHTML += `
+          <div class="holiday-item ${bgClass}">
+            <span class="holiday-name">${h.name}</span>
+            <span class="holiday-who">${who}</span>
+          </div>
+        `;
+      });
+
+      holidayHTML += '</div></div></div>';
+      document.getElementById('holidayDetails').innerHTML = holidayHTML;
+
+      // Summer
+      const defaultStart = summerDays === 42 ? 'July 1' : 'July 1';
+      const defaultEnd = summerDays === 42 ? 'August 11' : 'July 31';
+
+      document.getElementById('summerDetails').innerHTML = `
+        <div class="summer-info">
+          <h4>☀️ Summer Possession — ${summerDays} Days</h4>
+          <p>
+            The noncustodial parent gets <strong>${summerDays} consecutive days</strong> of summer possession.
+            Can be split into two periods (each at least 7 consecutive days).
+          </p>
+          <p>
+            <strong>Default (if no notice given):</strong> ${defaultStart} at 6:00 PM → ${defaultEnd} at 6:00 PM
+          </p>
+          <span class="deadline">⏰ April 1 — Noncustodial parent must give written notice of summer dates</span>
+          <span class="deadline">⏰ April 15 — Custodial parent may designate one weekend during summer period</span>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
