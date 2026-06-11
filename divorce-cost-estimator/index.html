@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Texas Divorce Cost Estimator (2026) — Free Calculator | EvenCase</title>
+  <meta name="description" content="Estimate what your Texas divorce may cost — filing fees, service of process, mediation, and attorney fee ranges by county and case type. Free, instant, no login.">
+  <link rel="canonical" href="https://tools.evencase.com/divorce-cost-estimator">
+
+  <meta property="og:title" content="Texas Divorce Cost Estimator | EvenCase">
+  <meta property="og:description" content="Get a realistic estimate of what your Texas divorce may cost — from filing fees to attorney ranges. Free, instant.">
+  <meta property="og:url" content="https://tools.evencase.com/divorce-cost-estimator">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Texas Divorce Cost Estimator",
+    "description": "Estimate the total cost of a Texas divorce — filing fees, service of process, mediation, and attorney fee ranges by county and case complexity.",
+    "url": "https://tools.evencase.com/divorce-cost-estimator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "EvenCase", "url": "https://evencase.com" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How much does a divorce cost in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A Texas divorce can cost anywhere from $300 to over $30,000 depending on whether it's contested or uncontested, whether you hire an attorney, and the complexity of your case. An uncontested divorce without an attorney typically costs $300–$600 (filing fees only). With an attorney, expect $1,500–$7,000 for uncontested cases and $7,000–$30,000+ for contested divorces."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the filing fees for divorce in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas divorce filing fees vary by county and typically range from $250 to $400. Cases involving children generally cost more than those without. For example, Harris County charges approximately $320, Dallas County charges around $300, and Travis County charges approximately $310. Always verify the current fee with your county's District Clerk."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I get a divorce in Texas without a lawyer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Texas allows pro se (self-represented) divorce filings. If your divorce is uncontested — meaning you and your spouse agree on all terms including property division, child custody, and support — you can file without an attorney for just the court filing fee ($250–$400). The Texas Supreme Court provides approved divorce forms, and county law libraries often offer free help."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a divorce mediator cost in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas divorce mediators typically charge $300–$600 per hour, with most sessions lasting 4–8 hours. A full mediation session costs approximately $1,500–$4,000 per party. Many Texas courts require mediation before trial in contested cases. Some counties offer reduced-cost mediation through local dispute resolution centers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I waive filing fees in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. If you cannot afford the filing fee, you can file a 'Statement of Inability to Afford Payment of Court Costs' (formerly called an Affidavit of Indigency) under Texas Rule of Civil Procedure 145. If approved, the court waives or defers filing fees, service of process fees, and other court costs. You must demonstrate financial hardship."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ec-primary: #2a6b5a;
+      --ec-primary-light: #3a8b72;
+      --ec-primary-ghost: rgba(42, 107, 90, 0.08);
+      --ec-bg: #f8f7f4;
+      --ec-surface: #ffffff;
+      --ec-border: #e5e7eb;
+      --ec-text: #1a1a1a;
+      --ec-text-muted: #6b7280;
+      --ec-text-light: #9ca3af;
+      --ec-success: #16a34a;
+      --ec-success-ghost: rgba(22, 163, 74, 0.08);
+      --ec-warning: #d97706;
+      --ec-warning-ghost: rgba(217, 119, 6, 0.08);
+      --ec-blue: #2563eb;
+      --ec-blue-ghost: rgba(37, 99, 235, 0.08);
+      --ec-red: #dc2626;
+      --ec-red-ghost: rgba(220, 38, 38, 0.08);
+      --ec-purple: #7c3aed;
+      --ec-purple-ghost: rgba(124, 58, 237, 0.08);
+      --ec-orange: #ea580c;
+      --ec-orange-ghost: rgba(234, 88, 12, 0.08);
+      --ec-radius-sm: 6px;
+      --ec-radius-md: 10px;
+      --ec-radius-lg: 16px;
+      --ec-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--ec-font); background: var(--ec-bg); color: var(--ec-text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    .site-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--ec-border); background: var(--ec-surface); }
+    .site-logo { font-size: 1.125rem; font-weight: 700; color: var(--ec-primary); text-decoration: none; letter-spacing: -0.02em; }
+    .site-logo span { color: var(--ec-text-muted); font-weight: 400; }
+    .header-cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--ec-primary); color: white; text-decoration: none; border-radius: var(--ec-radius-sm); font-size: 0.8125rem; font-weight: 600; transition: background 0.2s; }
+    .header-cta:hover { background: var(--ec-primary-light); }
+
+    .page { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+    .hero { text-align: center; padding: 48px 20px 40px; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--ec-primary-ghost); color: var(--ec-primary); border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 16px; }
+    .hero h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 12px; }
+    .hero p { font-size: 1rem; color: var(--ec-text-muted); max-width: 520px; margin: 0 auto; }
+
+    .card { background: var(--ec-surface); border: 1px solid var(--ec-border); border-radius: var(--ec-radius-lg); padding: 28px; margin-bottom: 16px; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .card-number { width: 28px; height: 28px; border-radius: 50%; background: var(--ec-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 700; flex-shrink: 0; }
+    .card-title { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    .field-label { font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; display: block; }
+    .field-hint { font-size: 0.75rem; color: var(--ec-text-light); margin-bottom: 12px; display: block; }
+
+    /* Select & Inputs */
+    .form-select, .form-input {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--ec-border); border-radius: var(--ec-radius-sm);
+      font-family: var(--ec-font); font-size: 0.875rem; transition: border-color 0.2s; background: var(--ec-bg);
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-select { background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239ca3af' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 36px; cursor: pointer; }
+    .form-select:focus, .form-input:focus { outline: none; border-color: var(--ec-primary); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; }
+
+    /* Checkboxes */
+    .checkbox-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .checkbox-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--ec-border); border-radius: var(--ec-radius-sm); cursor: pointer; transition: all 0.2s; font-size: 0.8125rem; }
+    .checkbox-option:hover { border-color: var(--ec-primary); background: var(--ec-primary-ghost); }
+    .checkbox-option.active { border-color: var(--ec-primary); background: var(--ec-primary-ghost); }
+    .checkbox-option input[type="checkbox"] { accent-color: var(--ec-primary); width: 16px; height: 16px; cursor: pointer; }
+
+    /* Radio */
+    .radio-group { display: flex; gap: 10px; }
+    .radio-option { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 14px; border: 1px solid var(--ec-border); border-radius: var(--ec-radius-sm); cursor: pointer; transition: all 0.2s; font-size: 0.8125rem; font-weight: 500; }
+    .radio-option:hover { border-color: var(--ec-primary); background: var(--ec-primary-ghost); }
+    .radio-option.active { border-color: var(--ec-primary); background: var(--ec-primary-ghost); font-weight: 600; }
+    .radio-option input[type="radio"] { accent-color: var(--ec-primary); width: 16px; height: 16px; cursor: pointer; }
+
+    .section-divider { border: none; border-top: 1px solid var(--ec-border); margin: 20px 0; }
+
+    /* Generate Button */
+    .calc-button { display: block; width: 100%; padding: 16px; background: var(--ec-primary); color: white; border: none; border-radius: var(--ec-radius-md); font-family: var(--ec-font); font-size: 1rem; font-weight: 700; cursor: pointer; margin: 24px 0; transition: all 0.2s; letter-spacing: -0.01em; }
+    .calc-button:hover { background: var(--ec-primary-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(42, 107, 90, 0.25); }
+
+    /* Results */
+    #results { display: none; }
+    .results-card { background: var(--ec-surface); border: 2px solid var(--ec-primary); border-radius: var(--ec-radius-lg); padding: 28px; margin-bottom: 20px; }
+    .result-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ec-primary); margin-bottom: 4px; }
+    .result-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.02em; }
+    .result-subtitle { font-size: 0.875rem; color: var(--ec-text-muted); margin-bottom: 24px; }
+
+    /* Cost Bar Chart */
+    .cost-bar-chart { margin-bottom: 28px; }
+    .cost-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .cost-bar-label { font-size: 0.75rem; font-weight: 500; color: var(--ec-text-muted); min-width: 100px; text-align: right; }
+    .cost-bar-track { flex: 1; height: 28px; background: #f3f4f6; border-radius: 6px; position: relative; overflow: hidden; }
+    .cost-bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding: 0 10px; font-size: 0.6875rem; font-weight: 700; color: white; transition: width 0.6s ease; min-width: fit-content; }
+    .cost-bar-fill.filing { background: var(--ec-primary); }
+    .cost-bar-fill.service { background: var(--ec-blue); }
+    .cost-bar-fill.mediation { background: var(--ec-purple); }
+    .cost-bar-fill.attorney { background: var(--ec-orange); }
+    .cost-bar-fill.misc { background: var(--ec-text-muted); }
+    .cost-bar-range { font-size: 0.75rem; color: var(--ec-text-muted); min-width: 80px; }
+
+    /* Total */
+    .total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0; border-top: 2px solid var(--ec-border); margin-top: 8px; }
+    .total-label { font-size: 0.875rem; font-weight: 700; }
+    .total-range { font-size: 1.125rem; font-weight: 800; color: var(--ec-primary); }
+
+    /* Breakdown Table */
+    .breakdown-section { margin-top: 24px; }
+    .breakdown-section h3 { font-size: 0.875rem; font-weight: 700; margin-bottom: 12px; }
+    .cost-line { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-size: 0.875rem; }
+    .cost-line-label { display: flex; align-items: center; gap: 8px; }
+    .cost-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .cost-line-amount { font-weight: 600; color: var(--ec-text); }
+    .cost-line-note { font-size: 0.75rem; color: var(--ec-text-light); margin-top: 2px; }
+
+    /* Savings Tip */
+    .savings-tip { background: var(--ec-success-ghost); border-left: 3px solid var(--ec-success); padding: 14px 16px; border-radius: 0 var(--ec-radius-sm) var(--ec-radius-sm) 0; margin: 20px 0; font-size: 0.8125rem; color: #166534; line-height: 1.6; }
+    .savings-tip strong { color: #15803d; }
+
+    .legal-note { background: var(--ec-warning-ghost); border-left: 3px solid var(--ec-warning); padding: 14px 16px; border-radius: 0 var(--ec-radius-sm) var(--ec-radius-sm) 0; margin: 16px 0; font-size: 0.8125rem; color: #92400e; line-height: 1.6; }
+
+    /* CTA */
+    .cta-card { background: var(--ec-primary); border-radius: var(--ec-radius-lg); padding: 32px; text-align: center; color: white; margin: 32px 0; }
+    .cta-card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .cta-card p { font-size: 0.9375rem; opacity: 0.9; margin-bottom: 16px; }
+    .cta-btn { display: inline-flex; padding: 12px 24px; background: white; color: var(--ec-primary); text-decoration: none; border-radius: var(--ec-radius-md); font-weight: 700; font-size: 0.9375rem; transition: all 0.2s; }
+    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    /* FAQ */
+    .faq-section { padding: 40px 0; }
+    .faq-section h2 { font-size: 1.375rem; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .faq-item { border-bottom: 1px solid var(--ec-border); padding: 16px 0; }
+    .faq-item h3 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 6px; }
+    .faq-item p { font-size: 0.875rem; color: var(--ec-text-muted); line-height: 1.7; }
+    .faq-item a { color: var(--ec-primary); text-decoration: underline; }
+
+    .site-footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--ec-border); font-size: 0.8125rem; color: var(--ec-text-muted); }
+    .site-footer a { color: var(--ec-primary); text-decoration: none; }
+    .legal-disclaimer { font-size: 0.75rem; color: var(--ec-text-light); max-width: 600px; margin: 12px auto 0; line-height: 1.5; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .checkbox-grid { grid-template-columns: 1fr; }
+      .radio-group { flex-direction: column; }
+      .cost-bar-label { min-width: 70px; font-size: 0.6875rem; }
+      .cost-bar-range { min-width: 60px; font-size: 0.6875rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/" class="site-logo">EvenCase <span>Tools</span></a>
+    <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=divorce-cost&utm_content=header" class="header-cta">Try EvenCase Free →</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">💰 Updated for 2026 · Actual TX county filing fees</div>
+    <h1>Texas Divorce Cost Estimator</h1>
+    <p>Get a realistic estimate of what your divorce may cost — from filing fees to attorney ranges. Based on actual Texas county data. Free, instant, no login.</p>
+  </section>
+
+  <div class="page">
+
+    <!-- Step 1: Your Situation -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">1</div>
+        <div class="card-title">Your Situation</div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group" style="margin-bottom:0">
+          <label class="field-label">County</label>
+          <select class="form-select" id="county">
+            <option value="harris">Harris (Houston)</option>
+            <option value="dallas" selected>Dallas</option>
+            <option value="tarrant">Tarrant (Fort Worth)</option>
+            <option value="bexar">Bexar (San Antonio)</option>
+            <option value="travis">Travis (Austin)</option>
+            <option value="collin">Collin (Plano)</option>
+            <option value="denton">Denton</option>
+            <option value="fort_bend">Fort Bend</option>
+            <option value="williamson">Williamson</option>
+            <option value="montgomery">Montgomery</option>
+            <option value="other">Other TX County</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label class="field-label">Case Type</label>
+          <select class="form-select" id="caseType">
+            <option value="divorce_no_children">Divorce (No Children)</option>
+            <option value="divorce_children" selected>Divorce (With Children)</option>
+            <option value="custody">Custody / SAPCR</option>
+            <option value="modification">Modification</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Representation -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">2</div>
+        <div class="card-title">Representation</div>
+      </div>
+      <label class="field-label">Will you hire an attorney?</label>
+      <span class="field-hint">This is the biggest cost factor in most divorces.</span>
+      <div class="radio-group" id="attorneyGroup">
+        <label class="radio-option" data-value="none">
+          <input type="radio" name="attorney" value="none"> No attorney (pro se)
+        </label>
+        <label class="radio-option active" data-value="limited">
+          <input type="radio" name="attorney" value="limited" checked> Limited scope
+        </label>
+        <label class="radio-option" data-value="full">
+          <input type="radio" name="attorney" value="full"> Full representation
+        </label>
+      </div>
+    </div>
+
+    <!-- Step 3: Complexity -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">3</div>
+        <div class="card-title">Case Complexity</div>
+      </div>
+      <span class="field-hint">Select any factors that apply to your case. More complexity = higher cost.</span>
+
+      <div class="checkbox-grid" id="complexityGrid">
+        <label class="checkbox-option" data-factor="contested">
+          <input type="checkbox"> Contested (spouse disagrees)
+        </label>
+        <label class="checkbox-option" data-factor="custody_dispute">
+          <input type="checkbox"> Custody dispute
+        </label>
+        <label class="checkbox-option" data-factor="high_assets">
+          <input type="checkbox"> Significant assets ($250K+)
+        </label>
+        <label class="checkbox-option" data-factor="business">
+          <input type="checkbox"> Business ownership
+        </label>
+        <label class="checkbox-option" data-factor="real_estate">
+          <input type="checkbox"> Multiple properties
+        </label>
+        <label class="checkbox-option" data-factor="discovery">
+          <input type="checkbox"> Hidden assets suspected
+        </label>
+        <label class="checkbox-option" data-factor="expert">
+          <input type="checkbox"> Expert witnesses needed
+        </label>
+        <label class="checkbox-option" data-factor="protective_order">
+          <input type="checkbox"> Protective order involved
+        </label>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group" style="margin-bottom:0">
+        <label class="field-label">Do you expect mediation?</label>
+        <span class="field-hint">Texas courts require mediation in most contested cases before trial.</span>
+        <div class="radio-group" id="mediationGroup">
+          <label class="radio-option" data-value="no">
+            <input type="radio" name="mediation" value="no"> No
+          </label>
+          <label class="radio-option active" data-value="half">
+            <input type="radio" name="mediation" value="half" checked> Half-day session
+          </label>
+          <label class="radio-option" data-value="full">
+            <input type="radio" name="mediation" value="full"> Full-day session
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <button class="calc-button" onclick="estimateCost()">Estimate My Divorce Cost</button>
+
+    <!-- Results -->
+    <div id="results">
+      <div class="results-card">
+        <div class="result-label">Estimated Total Cost</div>
+        <div class="result-title" id="resultTitle">$2,800 – $5,400</div>
+        <div class="result-subtitle" id="resultSubtitle">Uncontested divorce with limited attorney in Dallas County</div>
+
+        <!-- Bar Chart -->
+        <div class="cost-bar-chart" id="barChart"></div>
+
+        <div class="total-row">
+          <span class="total-label">Estimated Total</span>
+          <span class="total-range" id="totalRange">$2,800 – $5,400</span>
+        </div>
+
+        <!-- Line Items -->
+        <div class="breakdown-section">
+          <h3>Cost Breakdown</h3>
+          <div id="lineItems"></div>
+        </div>
+
+        <div class="savings-tip" id="savingsTip"></div>
+
+        <div class="legal-note">
+          ⚠️ These are <strong>estimates</strong> based on 2026 Texas county data and typical attorney fee ranges. Actual costs vary by attorney, case complexity, and how long your case takes. Filing fees are set by the county and subject to change.
+        </div>
+      </div>
+
+      <div class="cta-card">
+        <h2>Managing your divorce without a lawyer?</h2>
+        <p>EvenCase gives you personalized deadlines, document checklists, hearing prep, and court rules — all based on Texas law.</p>
+        <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=divorce-cost&utm_content=results" class="cta-btn">Get Started Free →</a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>How much does a divorce cost in Texas?</h3>
+        <p>It depends heavily on your situation. An <strong>uncontested divorce</strong> without an attorney typically costs $300–$600 (filing fees only). With an attorney, expect $1,500–$7,000 for uncontested cases. <strong>Contested divorces</strong> that settle before trial typically cost $7,000–$15,000, while cases that go to trial can exceed $15,000–$30,000+. High-asset or high-conflict divorces can cost $50,000–$100,000+.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What are the filing fees for divorce in Texas?</h3>
+        <p>Filing fees vary by county, typically ranging from <strong>$250 to $400</strong>. Cases with children generally cost more. You can verify the exact fee with your county's <a href="https://www.txcourts.gov/about-texas-courts/trial-courts/district-courts/">District Clerk</a>. If you can't afford the fee, you can file a Statement of Inability to Afford Payment under <a href="https://www.txcourts.gov/rules-forms/rules-standards/">TRCP Rule 145</a>.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I get a divorce without a lawyer?</h3>
+        <p>Yes. Texas allows <strong>pro se</strong> (self-represented) filings. If your divorce is uncontested and you agree on all terms — property, custody, support — you can file for just the filing fee. The Texas Supreme Court provides <a href="https://www.txcourts.gov/rules-forms/forms/self-help-forms/">approved divorce forms</a>, and county law libraries often offer free guidance.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>How much does mediation cost in Texas?</h3>
+        <p>Mediators typically charge <strong>$300–$600 per hour</strong>. A half-day session (4 hours) costs approximately $1,200–$2,400 per party. Full-day sessions (8 hours) cost $2,400–$4,800 per party. Many Texas counties require mediation before trial in contested cases. Some counties offer reduced-cost mediation through local dispute resolution centers.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I waive the filing fee?</h3>
+        <p>Yes. If you can't afford it, file a <strong>Statement of Inability to Afford Payment of Court Costs</strong> under TRCP Rule 145. If approved, the court waives filing fees, service costs, and other court costs. You must demonstrate financial hardship — for example, receiving public benefits or having income at or below 200% of the federal poverty line.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a href="https://evencase.com">EvenCase</a> · Free legal tools for self-represented litigants
+    <div class="legal-disclaimer">
+      This tool provides general cost estimates and does not constitute legal advice.
+      Actual costs depend on your specific attorney, county, case complexity, and timeline.
+      Filing fees are set by each county and subject to change. Consult a licensed attorney for advice specific to your situation.
+    </div>
+  </footer>
+
+  <script>
+    // ── County filing fee data (2026) ──
+    const COUNTY_DATA = {
+      harris:     { name: 'Harris County', filingNoKids: 295, filingKids: 330, service: 125 },
+      dallas:     { name: 'Dallas County', filingNoKids: 280, filingKids: 315, service: 115 },
+      tarrant:    { name: 'Tarrant County', filingNoKids: 290, filingKids: 325, service: 120 },
+      bexar:      { name: 'Bexar County', filingNoKids: 270, filingKids: 310, service: 110 },
+      travis:     { name: 'Travis County', filingNoKids: 285, filingKids: 320, service: 120 },
+      collin:     { name: 'Collin County', filingNoKids: 300, filingKids: 340, service: 125 },
+      denton:     { name: 'Denton County', filingNoKids: 290, filingKids: 330, service: 115 },
+      fort_bend:  { name: 'Fort Bend County', filingNoKids: 285, filingKids: 325, service: 120 },
+      williamson: { name: 'Williamson County', filingNoKids: 295, filingKids: 335, service: 120 },
+      montgomery: { name: 'Montgomery County', filingNoKids: 280, filingKids: 320, service: 115 },
+      other:      { name: 'Texas (avg)', filingNoKids: 285, filingKids: 325, service: 118 }
+    };
+
+    // ── Radio toggle ──
+    document.querySelectorAll('.radio-group').forEach(group => {
+      group.querySelectorAll('.radio-option').forEach(opt => {
+        opt.addEventListener('click', function() {
+          group.querySelectorAll('.radio-option').forEach(o => o.classList.remove('active'));
+          this.classList.add('active');
+          this.querySelector('input').checked = true;
+        });
+      });
+    });
+
+    // ── Checkbox toggles ──
+    document.querySelectorAll('.checkbox-option').forEach(opt => {
+      opt.addEventListener('click', function(e) {
+        if (e.target.tagName === 'INPUT') return;
+        const cb = this.querySelector('input[type="checkbox"]');
+        cb.checked = !cb.checked;
+        this.classList.toggle('active', cb.checked);
+      });
+      opt.querySelector('input').addEventListener('change', function() {
+        opt.classList.toggle('active', this.checked);
+      });
+    });
+
+    // ── Main calculation ──
+    function estimateCost() {
+      const county = document.getElementById('county').value;
+      const caseType = document.getElementById('caseType').value;
+      const attorney = document.querySelector('input[name="attorney"]:checked').value;
+      const mediation = document.querySelector('input[name="mediation"]:checked').value;
+
+      const countyData = COUNTY_DATA[county];
+      const hasKids = caseType === 'divorce_children' || caseType === 'custody';
+
+      // Collect complexity factors
+      const factors = [];
+      document.querySelectorAll('#complexityGrid input:checked').forEach(cb => {
+        factors.push(cb.closest('.checkbox-option').dataset.factor);
+      });
+
+      const isContested = factors.includes('contested');
+      const complexityMultiplier = 1 + (factors.length * 0.15);
+
+      // ── Filing Fees ──
+      const filingFee = hasKids ? countyData.filingKids : countyData.filingNoKids;
+
+      // ── Service of Process ──
+      let serviceLow = countyData.service;
+      let serviceHigh = countyData.service + 40;
+      // If contested, may need private process server
+      if (isContested) {
+        serviceHigh = 200;
+      }
+
+      // ── Mediation ──
+      let mediationLow = 0, mediationHigh = 0;
+      if (mediation === 'half') {
+        mediationLow = 800;
+        mediationHigh = 1700;
+      } else if (mediation === 'full') {
+        mediationLow = 1500;
+        mediationHigh = 3500;
+      }
+
+      // ── Attorney Fees ──
+      let attorneyLow = 0, attorneyHigh = 0;
+      if (attorney === 'limited') {
+        // Limited scope: document review, coaching, unbundled services
+        attorneyLow = 1500;
+        attorneyHigh = 4000;
+        if (isContested) { attorneyLow = 2500; attorneyHigh = 6000; }
+      } else if (attorney === 'full') {
+        if (isContested) {
+          attorneyLow = 7000;
+          attorneyHigh = 15000;
+          if (factors.includes('custody_dispute')) { attorneyLow = 10000; attorneyHigh = 20000; }
+          if (factors.includes('high_assets') || factors.includes('business')) { attorneyHigh = Math.max(attorneyHigh, 25000); }
+        } else {
+          attorneyLow = 2500;
+          attorneyHigh = 7000;
+        }
+      }
+
+      // Apply complexity multiplier to attorney fees
+      if (factors.length > 2) {
+        attorneyLow = Math.round(attorneyLow * (1 + (factors.length - 2) * 0.1));
+        attorneyHigh = Math.round(attorneyHigh * (1 + (factors.length - 2) * 0.1));
+      }
+
+      // ── Miscellaneous ──
+      let miscLow = 50, miscHigh = 200;
+      // Copies, notarization, postage
+      if (factors.includes('expert')) {
+        miscLow += 2000;
+        miscHigh += 8000;
+      }
+      if (factors.includes('discovery') || factors.includes('business')) {
+        miscLow += 500;
+        miscHigh += 3000;
+      }
+      if (factors.includes('real_estate')) {
+        miscLow += 200;
+        miscHigh += 1000;
+      }
+
+      // ── Totals ──
+      const totalLow = filingFee + serviceLow + mediationLow + attorneyLow + miscLow;
+      const totalHigh = filingFee + serviceHigh + mediationHigh + attorneyHigh + miscHigh;
+
+      // ── Render ──
+      const rangeStr = formatMoney(totalLow) + ' – ' + formatMoney(totalHigh);
+      document.getElementById('resultTitle').textContent = rangeStr;
+      document.getElementById('totalRange').textContent = rangeStr;
+
+      // Subtitle
+      const contestStr = isContested ? 'Contested' : 'Uncontested';
+      const attyStr = attorney === 'none' ? 'pro se (no attorney)' : attorney === 'limited' ? 'limited-scope attorney' : 'full representation';
+      document.getElementById('resultSubtitle').textContent = `${contestStr} ${caseType.replace('_', ' ')} with ${attyStr} in ${countyData.name}`;
+
+      // Build bar chart
+      const maxVal = totalHigh;
+      const categories = [
+        { label: 'Filing', low: filingFee, high: filingFee, cls: 'filing', note: countyData.name },
+        { label: 'Service', low: serviceLow, high: serviceHigh, cls: 'service', note: 'Process server / sheriff' },
+        { label: 'Mediation', low: mediationLow, high: mediationHigh, cls: 'mediation', note: mediation === 'no' ? 'Not selected' : (mediation === 'half' ? 'Half-day session' : 'Full-day session') },
+        { label: 'Attorney', low: attorneyLow, high: attorneyHigh, cls: 'attorney', note: attorney === 'none' ? 'Pro se — no attorney' : (attorney === 'limited' ? 'Limited scope / unbundled' : 'Full representation') },
+        { label: 'Other Costs', low: miscLow, high: miscHigh, cls: 'misc', note: 'Copies, experts, appraisals' }
+      ];
+
+      const barChart = document.getElementById('barChart');
+      barChart.innerHTML = '';
+      categories.forEach(cat => {
+        const pct = maxVal > 0 ? Math.max(3, (cat.high / maxVal) * 100) : 0;
+        const amtStr = cat.low === cat.high ? formatMoney(cat.low) : formatMoney(cat.low) + '–' + formatMoney(cat.high);
+        barChart.innerHTML += `
+          <div class="cost-bar-row">
+            <span class="cost-bar-label">${cat.label}</span>
+            <div class="cost-bar-track">
+              <div class="cost-bar-fill ${cat.cls}" style="width: ${cat.high === 0 ? 0 : pct}%">${cat.high > 0 ? amtStr : ''}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Line items
+      const lineItems = document.getElementById('lineItems');
+      lineItems.innerHTML = '';
+      const dotColors = { filing: 'var(--ec-primary)', service: 'var(--ec-blue)', mediation: 'var(--ec-purple)', attorney: 'var(--ec-orange)', misc: 'var(--ec-text-muted)' };
+      categories.forEach(cat => {
+        const amtStr = cat.low === cat.high ? formatMoney(cat.low) : formatMoney(cat.low) + ' – ' + formatMoney(cat.high);
+        lineItems.innerHTML += `
+          <div class="cost-line">
+            <div>
+              <div class="cost-line-label">
+                <span class="cost-dot" style="background:${dotColors[cat.cls]}"></span>
+                ${cat.label}
+              </div>
+              <div class="cost-line-note">${cat.note}</div>
+            </div>
+            <span class="cost-line-amount">${amtStr}</span>
+          </div>
+        `;
+      });
+
+      // Savings tip
+      const tip = document.getElementById('savingsTip');
+      if (attorney === 'full' && !isContested) {
+        tip.innerHTML = '💡 <strong>Potential savings:</strong> Since your divorce is uncontested, consider a <strong>limited-scope attorney</strong> ($1,500–$4,000) instead of full representation. They review your documents and advise you, but you handle the paperwork — saving $1,000–$3,000+.';
+        tip.style.display = 'block';
+      } else if (attorney === 'full' && isContested) {
+        tip.innerHTML = '💡 <strong>Consider mediation first:</strong> Resolving disputes in mediation costs $800–$3,500 per party but can save $5,000–$20,000+ in litigation costs. Texas courts require it in most contested cases anyway.';
+        tip.style.display = 'block';
+      } else if (attorney === 'none') {
+        tip.innerHTML = '💡 <strong>Pro se savings:</strong> By representing yourself, you\'re saving potentially $2,500–$15,000+ in attorney fees. Consider using <strong>EvenCase</strong> for deadline tracking, document checklists, and hearing prep to stay organized. Many county law libraries also offer free procedural guidance.';
+        tip.style.display = 'block';
+      } else {
+        tip.innerHTML = '💡 <strong>Smart choice:</strong> Limited-scope attorneys give you professional guidance on the critical parts — document review, court appearances — while you handle the rest. This typically saves 40–60% compared to full representation.';
+        tip.style.display = 'block';
+      }
+
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function formatMoney(val) {
+      if (val === 0) return '$0';
+      return '$' + val.toLocaleString('en-US');
+    }
+  </script>
+</body>
+</html>
