@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Texas Property Division Estimator (2026) — Free Divorce Calculator | EvenCase</title>
+  <meta name="description" content="Estimate how community property and debts may be divided in your Texas divorce. Based on TX Family Code §7.001 'just and right' standard. Free, instant, no login.">
+  <link rel="canonical" href="https://tools.evencase.com/property-division-estimator">
+
+  <meta property="og:title" content="Texas Property Division Estimator | EvenCase">
+  <meta property="og:description" content="Estimate how your assets and debts may be divided in a Texas divorce. Based on the 'just and right' standard.">
+  <meta property="og:url" content="https://tools.evencase.com/property-division-estimator">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Texas Property Division Estimator",
+    "description": "Estimate how community property and debts may be divided in a Texas divorce based on the 'just and right' standard under TX Family Code §7.001.",
+    "url": "https://tools.evencase.com/property-division-estimator",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "EvenCase", "url": "https://evencase.com" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Texas a 50/50 divorce state?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Texas is a community property state, but the law does not require an automatic 50/50 split. Under TX Family Code §7.001, courts divide the marital estate in a manner that is 'just and right,' giving judges discretion to award an unequal split based on factors like earning capacity, fault, custody, and health."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is community property vs. separate property in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Community property includes all assets and debts acquired during the marriage, regardless of whose name they're in. Separate property includes assets owned before the marriage, gifts, inheritances, and personal injury settlements received during the marriage. Only community property is subject to division by the court (§3.001-3.003)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What factors affect property division in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Texas courts consider: (1) disparity in earning capacity, (2) fault in the breakup (adultery, cruelty), (3) who has primary custody of children, (4) each spouse's health and age, (5) size of separate estates, (6) length of marriage, (7) education and future employability, and (8) waste or fraud on the community estate."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I keep the house in a Texas divorce?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Possibly. If the home is community property, the court may award it to one spouse — especially the primary custodial parent — but the other spouse is typically compensated through other assets or an owelty lien. If you owned the home before marriage (separate property), you generally keep it, but any equity gained during the marriage may be community property."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does adultery affect property division in Texas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Under the 'just and right' standard, a court may award a disproportionate share of community property to the innocent spouse if adultery or other fault (cruelty, abandonment, conviction of a felony) is proven. However, courts have broad discretion, and fault is just one of many factors considered."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ec-primary: #2a6b5a;
+      --ec-primary-light: #3a8b72;
+      --ec-primary-ghost: rgba(42, 107, 90, 0.08);
+      --ec-bg: #f8f7f4;
+      --ec-surface: #ffffff;
+      --ec-border: #e5e7eb;
+      --ec-text: #1a1a1a;
+      --ec-text-muted: #6b7280;
+      --ec-text-light: #9ca3af;
+      --ec-success: #16a34a;
+      --ec-success-ghost: rgba(22, 163, 74, 0.08);
+      --ec-warning: #d97706;
+      --ec-warning-ghost: rgba(217, 119, 6, 0.08);
+      --ec-blue: #2563eb;
+      --ec-blue-ghost: rgba(37, 99, 235, 0.08);
+      --ec-red: #dc2626;
+      --ec-red-ghost: rgba(220, 38, 38, 0.08);
+      --ec-radius-sm: 6px;
+      --ec-radius-md: 10px;
+      --ec-radius-lg: 16px;
+      --ec-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--ec-font); background: var(--ec-bg); color: var(--ec-text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    .site-header { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid var(--ec-border); background: var(--ec-surface); }
+    .site-logo { font-size: 1.125rem; font-weight: 700; color: var(--ec-primary); text-decoration: none; letter-spacing: -0.02em; }
+    .site-logo span { color: var(--ec-text-muted); font-weight: 400; }
+    .header-cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; background: var(--ec-primary); color: white; text-decoration: none; border-radius: var(--ec-radius-sm); font-size: 0.8125rem; font-weight: 600; transition: background 0.2s; }
+    .header-cta:hover { background: var(--ec-primary-light); }
+
+    .page { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+    .hero { text-align: center; padding: 48px 20px 40px; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 6px; padding: 5px 14px; background: var(--ec-primary-ghost); color: var(--ec-primary); border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin-bottom: 16px; }
+    .hero h1 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; margin-bottom: 12px; }
+    .hero p { font-size: 1rem; color: var(--ec-text-muted); max-width: 520px; margin: 0 auto; }
+
+    .card { background: var(--ec-surface); border: 1px solid var(--ec-border); border-radius: var(--ec-radius-lg); padding: 28px; margin-bottom: 16px; }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .card-number { width: 28px; height: 28px; border-radius: 50%; background: var(--ec-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 700; flex-shrink: 0; }
+    .card-title { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    .field-label { font-size: 0.875rem; font-weight: 600; margin-bottom: 4px; display: block; }
+    .field-hint { font-size: 0.75rem; color: var(--ec-text-light); margin-bottom: 8px; display: block; }
+
+    /* Asset / Debt Row */
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
+    .item-row { display: grid; grid-template-columns: 1fr 140px 40px; gap: 8px; align-items: center; }
+    .item-row input[type="text"], .item-row input[type="number"] {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--ec-border); border-radius: var(--ec-radius-sm);
+      font-family: var(--ec-font); font-size: 0.875rem; transition: border-color 0.2s; background: var(--ec-bg);
+    }
+    .item-row input:focus { outline: none; border-color: var(--ec-primary); }
+    .item-row .money-input { position: relative; }
+    .item-row .money-input::before { content: '$'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ec-text-muted); font-size: 0.875rem; pointer-events: none; }
+    .item-row .money-input input { padding-left: 24px; }
+    .remove-btn { width: 36px; height: 36px; border: none; background: none; color: var(--ec-text-light); cursor: pointer; border-radius: var(--ec-radius-sm); font-size: 1.125rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .remove-btn:hover { background: var(--ec-red-ghost); color: var(--ec-red); }
+
+    .add-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px dashed var(--ec-border); background: none; border-radius: var(--ec-radius-sm); font-family: var(--ec-font); font-size: 0.8125rem; font-weight: 500; color: var(--ec-text-muted); cursor: pointer; transition: all 0.2s; margin-top: 8px; }
+    .add-btn:hover { border-color: var(--ec-primary); color: var(--ec-primary); background: var(--ec-primary-ghost); }
+
+    .section-divider { border: none; border-top: 1px solid var(--ec-border); margin: 20px 0; }
+
+    /* Factors */
+    .factor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .factor-option { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--ec-border); border-radius: var(--ec-radius-sm); cursor: pointer; transition: all 0.2s; font-size: 0.8125rem; }
+    .factor-option:hover { border-color: var(--ec-primary); background: var(--ec-primary-ghost); }
+    .factor-option.active { border-color: var(--ec-primary); background: var(--ec-primary-ghost); }
+    .factor-option input[type="checkbox"] { accent-color: var(--ec-primary); width: 16px; height: 16px; cursor: pointer; }
+
+    .slider-group { margin-bottom: 16px; }
+    .slider-row { display: flex; align-items: center; gap: 12px; }
+    .slider-row input[type="range"] { flex: 1; accent-color: var(--ec-primary); }
+    .slider-value { font-size: 0.875rem; font-weight: 600; min-width: 50px; text-align: right; }
+    .slider-labels { display: flex; justify-content: space-between; font-size: 0.6875rem; color: var(--ec-text-light); margin-top: 4px; }
+
+    /* Generate Button */
+    .calc-button { display: block; width: 100%; padding: 16px; background: var(--ec-primary); color: white; border: none; border-radius: var(--ec-radius-md); font-family: var(--ec-font); font-size: 1rem; font-weight: 700; cursor: pointer; margin: 24px 0; transition: all 0.2s; letter-spacing: -0.01em; }
+    .calc-button:hover { background: var(--ec-primary-light); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(42, 107, 90, 0.25); }
+
+    /* Results */
+    #results { display: none; }
+    .results-card { background: var(--ec-surface); border: 2px solid var(--ec-primary); border-radius: var(--ec-radius-lg); padding: 28px; margin-bottom: 20px; }
+    .result-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ec-primary); margin-bottom: 4px; }
+    .result-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.02em; }
+
+    .split-visual { margin-bottom: 24px; }
+    .split-bar { height: 32px; border-radius: 16px; display: flex; overflow: hidden; margin-bottom: 8px; }
+    .split-bar .you { background: var(--ec-primary); display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 700; transition: width 0.5s ease; }
+    .split-bar .other { background: #d1d5db; display: flex; align-items: center; justify-content: center; color: var(--ec-text); font-size: 0.75rem; font-weight: 700; transition: width 0.5s ease; }
+    .split-labels { display: flex; justify-content: space-between; }
+    .split-label { font-size: 0.8125rem; color: var(--ec-text-muted); }
+    .split-label strong { color: var(--ec-text); }
+
+    .breakdown-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+    .breakdown-table th { text-align: left; font-size: 0.6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ec-text-light); padding: 8px 0; border-bottom: 1px solid var(--ec-border); }
+    .breakdown-table td { padding: 10px 0; font-size: 0.875rem; border-bottom: 1px solid #f3f4f6; }
+    .breakdown-table td:nth-child(2), .breakdown-table td:nth-child(3), .breakdown-table th:nth-child(2), .breakdown-table th:nth-child(3) { text-align: right; }
+    .td-you { color: var(--ec-primary); font-weight: 600; }
+    .td-other { color: var(--ec-text-muted); }
+
+    .factors-impact { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ec-border); }
+    .factors-impact h3 { font-size: 0.875rem; font-weight: 700; margin-bottom: 10px; }
+    .impact-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin: 3px; }
+    .impact-favor { background: var(--ec-success-ghost); color: var(--ec-success); }
+    .impact-against { background: var(--ec-red-ghost); color: var(--ec-red); }
+    .impact-neutral { background: #f3f4f6; color: var(--ec-text-muted); }
+
+    .legal-note { background: var(--ec-warning-ghost); border-left: 3px solid var(--ec-warning); padding: 14px 16px; border-radius: 0 var(--ec-radius-sm) var(--ec-radius-sm) 0; margin: 16px 0; font-size: 0.8125rem; color: #92400e; line-height: 1.6; }
+
+    /* CTA */
+    .cta-card { background: var(--ec-primary); border-radius: var(--ec-radius-lg); padding: 32px; text-align: center; color: white; margin: 32px 0; }
+    .cta-card h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; }
+    .cta-card p { font-size: 0.9375rem; opacity: 0.9; margin-bottom: 16px; }
+    .cta-btn { display: inline-flex; padding: 12px 24px; background: white; color: var(--ec-primary); text-decoration: none; border-radius: var(--ec-radius-md); font-weight: 700; font-size: 0.9375rem; transition: all 0.2s; }
+    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+
+    /* FAQ */
+    .faq-section { padding: 40px 0; }
+    .faq-section h2 { font-size: 1.375rem; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.02em; }
+    .faq-item { border-bottom: 1px solid var(--ec-border); padding: 16px 0; }
+    .faq-item h3 { font-size: 0.9375rem; font-weight: 600; margin-bottom: 6px; }
+    .faq-item p { font-size: 0.875rem; color: var(--ec-text-muted); line-height: 1.7; }
+    .faq-item a { color: var(--ec-primary); text-decoration: underline; }
+
+    .site-footer { text-align: center; padding: 32px 20px; border-top: 1px solid var(--ec-border); font-size: 0.8125rem; color: var(--ec-text-muted); }
+    .site-footer a { color: var(--ec-primary); text-decoration: none; }
+    .legal-disclaimer { font-size: 0.75rem; color: var(--ec-text-light); max-width: 600px; margin: 12px auto 0; line-height: 1.5; }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.5rem; }
+      .item-row { grid-template-columns: 1fr 120px 36px; }
+      .factor-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="/" class="site-logo">EvenCase <span>Tools</span></a>
+    <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=property-division&utm_content=header" class="header-cta">Try EvenCase Free →</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-eyebrow">⚖️ Based on TX Family Code §7.001</div>
+    <h1>Texas Property Division Estimator</h1>
+    <p>Estimate how community property and debts may be divided in your divorce. Based on the "just and right" standard. Free, instant, no login.</p>
+  </section>
+
+  <div class="page">
+
+    <!-- Step 1: Assets -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">1</div>
+        <div class="card-title">Community Assets</div>
+      </div>
+      <span class="field-hint">List assets acquired during the marriage. Do NOT include separate property (owned before marriage, gifts, or inheritance).</span>
+
+      <div class="item-list" id="assetList">
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Family home equity" value="Family Home Equity">
+          <div class="money-input"><input type="number" placeholder="Value" value="150000"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Joint savings" value="Joint Savings">
+          <div class="money-input"><input type="number" placeholder="Value" value="25000"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Retirement (401k)" value="Retirement (401k)">
+          <div class="money-input"><input type="number" placeholder="Value" value="80000"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Vehicle 1">
+          <div class="money-input"><input type="number" placeholder="Value"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addRow('assetList')">+ Add Asset</button>
+    </div>
+
+    <!-- Step 2: Debts -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">2</div>
+        <div class="card-title">Community Debts</div>
+      </div>
+      <span class="field-hint">List debts incurred during the marriage — mortgage balance, car loans, credit cards, medical bills, student loans.</span>
+
+      <div class="item-list" id="debtList">
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Mortgage balance" value="Mortgage Balance">
+          <div class="money-input"><input type="number" placeholder="Amount" value="120000"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Credit card debt" value="Credit Card Debt">
+          <div class="money-input"><input type="number" placeholder="Amount" value="8000"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+        <div class="item-row">
+          <input type="text" placeholder="e.g. Car loan">
+          <div class="money-input"><input type="number" placeholder="Amount"></div>
+          <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addRow('debtList')">+ Add Debt</button>
+    </div>
+
+    <!-- Step 3: Factors -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-number">3</div>
+        <div class="card-title">Division Factors</div>
+      </div>
+      <span class="field-hint">These factors may cause a court to deviate from a 50/50 split. Select any that apply to <strong>you</strong>.</span>
+
+      <div class="factor-grid">
+        <label class="factor-option" data-factor="custody" data-weight="5" data-direction="favor">
+          <input type="checkbox"> I have primary custody
+        </label>
+        <label class="factor-option" data-factor="income" data-weight="4" data-direction="favor">
+          <input type="checkbox"> I earn significantly less
+        </label>
+        <label class="factor-option" data-factor="health" data-weight="3" data-direction="favor">
+          <input type="checkbox"> I have health issues
+        </label>
+        <label class="factor-option" data-factor="homemaker" data-weight="3" data-direction="favor">
+          <input type="checkbox"> I was the primary homemaker
+        </label>
+        <label class="factor-option" data-factor="fault" data-weight="5" data-direction="favor">
+          <input type="checkbox"> My spouse was at fault (adultery, cruelty)
+        </label>
+        <label class="factor-option" data-factor="waste" data-weight="6" data-direction="favor">
+          <input type="checkbox"> My spouse wasted/hid community assets
+        </label>
+        <label class="factor-option" data-factor="separate" data-weight="-3" data-direction="against">
+          <input type="checkbox"> I have significant separate property
+        </label>
+        <label class="factor-option" data-factor="myfault" data-weight="-5" data-direction="against">
+          <input type="checkbox"> I was at fault in the breakup
+        </label>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="slider-group">
+        <label class="field-label">Length of Marriage</label>
+        <div class="slider-row">
+          <input type="range" id="marriageLength" min="1" max="40" value="10" oninput="updateSlider(this)">
+          <span class="slider-value" id="marriageLengthVal">10 yrs</span>
+        </div>
+        <div class="slider-labels"><span>1 year</span><span>40 years</span></div>
+      </div>
+    </div>
+
+    <button class="calc-button" onclick="generateEstimate()">Estimate My Division</button>
+
+    <!-- Results -->
+    <div id="results">
+      <div class="results-card">
+        <div class="result-label">Estimated Division</div>
+        <div class="result-title" id="resultTitle">Likely 55/45 Split in Your Favor</div>
+
+        <div class="split-visual">
+          <div class="split-bar">
+            <div class="you" id="splitYou" style="width: 55%;">55%</div>
+            <div class="other" id="splitOther" style="width: 45%;">45%</div>
+          </div>
+          <div class="split-labels">
+            <span class="split-label"><strong id="youDollar">$0</strong> · You</span>
+            <span class="split-label">Other Spouse · <strong id="otherDollar">$0</strong></span>
+          </div>
+        </div>
+
+        <table class="breakdown-table">
+          <thead><tr><th>Category</th><th>You</th><th>Other Spouse</th></tr></thead>
+          <tbody id="breakdownBody"></tbody>
+        </table>
+
+        <div class="factors-impact" id="factorsImpact"></div>
+
+        <div class="legal-note">
+          ⚠️ This is a <strong>rough estimate</strong> based on common judicial approaches in Texas. Actual division depends on the specific judge, county, evidence presented, and negotiations. Courts have broad discretion under §7.001.
+        </div>
+      </div>
+
+      <div class="cta-card">
+        <h2>Need help with your divorce case?</h2>
+        <p>EvenCase gives you personalized deadlines, document checklists, and hearing prep — all based on Texas law.</p>
+        <a href="https://evencase.com/signup?utm_source=tools&utm_medium=referral&utm_campaign=property-division&utm_content=results" class="cta-btn">Get Started Free →</a>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq-item">
+        <h3>Is Texas a 50/50 divorce state?</h3>
+        <p>No. Texas is a <strong>community property</strong> state, but the law does not require an automatic 50/50 split. Under <a href="https://statutes.capitol.texas.gov/Docs/FA/htm/FA.7.htm#7.001">§7.001</a>, courts divide the marital estate in a manner that is "just and right," giving judges discretion to award an unequal split based on factors like earning capacity, fault, custody, and health.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What is community property vs. separate property?</h3>
+        <p>Community property includes all assets and debts acquired during the marriage, regardless of whose name they're in. Separate property includes assets owned before the marriage, gifts, inheritances, and personal injury settlements. Only community property is subject to division by the court (<a href="https://statutes.capitol.texas.gov/Docs/FA/htm/FA.3.htm#3.001">§3.001–3.003</a>).</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>What factors affect property division?</h3>
+        <p>Texas courts consider: disparity in earning capacity, fault in the breakup (adultery, cruelty), who has primary custody of children, each spouse's health and age, size of separate estates, length of marriage, education and future employability, and waste or fraud on the community estate.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Can I keep the house?</h3>
+        <p>Possibly. If the home is community property, the court may award it to one spouse — especially the primary custodial parent — but the other spouse is typically compensated through other assets or an owelty lien. If you owned the home before marriage (separate property), you generally keep it, but equity gained during the marriage may be community property.</p>
+      </div>
+
+      <div class="faq-item">
+        <h3>Does adultery affect property division?</h3>
+        <p>Yes. Under the "just and right" standard, a court may award a disproportionate share to the innocent spouse if adultery or other fault is proven. However, courts have broad discretion, and fault is just one of many factors considered.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <a href="https://evencase.com">EvenCase</a> · Free legal tools for self-represented litigants
+    <div class="legal-disclaimer">
+      This tool provides general information about Texas property division and does not constitute legal advice.
+      Actual division depends on judicial discretion and individual circumstances.
+      Consult a licensed attorney for advice specific to your situation.
+    </div>
+  </footer>
+
+  <script>
+    // ── Row management ──
+    function addRow(listId) {
+      const list = document.getElementById(listId);
+      const row = document.createElement('div');
+      row.className = 'item-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Description">
+        <div class="money-input"><input type="number" placeholder="Amount"></div>
+        <button class="remove-btn" onclick="removeRow(this)" title="Remove">×</button>
+      `;
+      list.appendChild(row);
+      row.querySelector('input').focus();
+    }
+
+    function removeRow(btn) {
+      const list = btn.closest('.item-list');
+      if (list.children.length > 1) {
+        btn.closest('.item-row').remove();
+      }
+    }
+
+    // ── Slider ──
+    function updateSlider(el) {
+      document.getElementById(el.id + 'Val').textContent = el.value + ' yrs';
+    }
+
+    // ── Factor toggles ──
+    document.querySelectorAll('.factor-option').forEach(opt => {
+      opt.addEventListener('click', function(e) {
+        if (e.target.tagName === 'INPUT') return;
+        const cb = this.querySelector('input[type="checkbox"]');
+        cb.checked = !cb.checked;
+        this.classList.toggle('active', cb.checked);
+      });
+      opt.querySelector('input').addEventListener('change', function() {
+        opt.classList.toggle('active', this.checked);
+      });
+    });
+
+    // ── Generate estimate ──
+    function generateEstimate() {
+      // Collect assets
+      const assets = [];
+      document.querySelectorAll('#assetList .item-row').forEach(row => {
+        const name = row.querySelector('input[type="text"]').value.trim();
+        const val = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+        if (name && val > 0) assets.push({ name, value: val });
+      });
+
+      // Collect debts
+      const debts = [];
+      document.querySelectorAll('#debtList .item-row').forEach(row => {
+        const name = row.querySelector('input[type="text"]').value.trim();
+        const val = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+        if (name && val > 0) debts.push({ name, value: val });
+      });
+
+      const totalAssets = assets.reduce((s, a) => s + a.value, 0);
+      const totalDebts = debts.reduce((s, d) => s + d.value, 0);
+      const netEstate = totalAssets - totalDebts;
+
+      if (totalAssets === 0) {
+        alert('Please add at least one asset to estimate.');
+        return;
+      }
+
+      // Calculate factor weight
+      let factorScore = 0;
+      const activeFactors = [];
+      document.querySelectorAll('.factor-option input:checked').forEach(cb => {
+        const opt = cb.closest('.factor-option');
+        const weight = parseInt(opt.dataset.weight);
+        const direction = opt.dataset.direction;
+        const label = opt.textContent.trim();
+        factorScore += weight;
+        activeFactors.push({ label, direction, weight });
+      });
+
+      // Marriage length: longer marriage = closer to 50/50
+      const years = parseInt(document.getElementById('marriageLength').value);
+      // Short marriages (<5y) can have more deviation; long marriages trend to 50/50
+      const lengthDamper = Math.max(0.5, 1 - (years / 60));
+      factorScore = Math.round(factorScore * lengthDamper);
+
+      // Clamp: realistic TX courts rarely go beyond 60/40
+      let yourPct = 50 + factorScore;
+      yourPct = Math.max(40, Math.min(65, yourPct));
+
+      const otherPct = 100 - yourPct;
+      const yourShare = Math.round(netEstate * (yourPct / 100));
+      const otherShare = netEstate - yourShare;
+
+      // Update split visual
+      document.getElementById('splitYou').style.width = yourPct + '%';
+      document.getElementById('splitYou').textContent = yourPct + '%';
+      document.getElementById('splitOther').style.width = otherPct + '%';
+      document.getElementById('splitOther').textContent = otherPct + '%';
+
+      document.getElementById('youDollar').textContent = formatMoney(yourShare);
+      document.getElementById('otherDollar').textContent = formatMoney(otherShare);
+
+      // Title
+      if (yourPct === 50) {
+        document.getElementById('resultTitle').textContent = 'Likely 50/50 Equal Split';
+      } else if (yourPct > 50) {
+        document.getElementById('resultTitle').textContent = `Likely ${yourPct}/${otherPct} Split in Your Favor`;
+      } else {
+        document.getElementById('resultTitle').textContent = `Likely ${otherPct}/${yourPct} Split Against You`;
+      }
+
+      // Breakdown table
+      const tbody = document.getElementById('breakdownBody');
+      tbody.innerHTML = '';
+
+      assets.forEach(a => {
+        const youVal = Math.round(a.value * (yourPct / 100));
+        tbody.innerHTML += `<tr><td>${a.name}</td><td class="td-you">${formatMoney(youVal)}</td><td class="td-other">${formatMoney(a.value - youVal)}</td></tr>`;
+      });
+
+      if (debts.length > 0) {
+        tbody.innerHTML += `<tr><td colspan="3" style="font-weight:700; font-size:0.8125rem; color:var(--ec-text-light); padding-top:16px;">DEBTS</td></tr>`;
+        debts.forEach(d => {
+          const youDebt = Math.round(d.value * (yourPct / 100));
+          tbody.innerHTML += `<tr><td>${d.name}</td><td class="td-you">-${formatMoney(youDebt)}</td><td class="td-other">-${formatMoney(d.value - youDebt)}</td></tr>`;
+        });
+      }
+
+      // Net totals
+      tbody.innerHTML += `<tr style="border-top:2px solid var(--ec-border); font-weight:700;"><td>Net Community Estate</td><td class="td-you">${formatMoney(yourShare)}</td><td class="td-other">${formatMoney(otherShare)}</td></tr>`;
+
+      // Factors impact
+      const fi = document.getElementById('factorsImpact');
+      if (activeFactors.length > 0) {
+        let html = '<h3>Factors Considered</h3>';
+        activeFactors.forEach(f => {
+          const cls = f.direction === 'favor' ? 'impact-favor' : 'impact-against';
+          const icon = f.direction === 'favor' ? '↑' : '↓';
+          html += `<span class="impact-tag ${cls}">${icon} ${f.label}</span>`;
+        });
+        if (years < 5) html += `<span class="impact-tag impact-neutral">Short marriage (${years}y) — more room for deviation</span>`;
+        if (years > 20) html += `<span class="impact-tag impact-neutral">Long marriage (${years}y) — courts tend toward equal split</span>`;
+        fi.innerHTML = html;
+        fi.style.display = 'block';
+      } else {
+        fi.innerHTML = '<h3>Factors Considered</h3><span class="impact-tag impact-neutral">No factors selected — defaulting to 50/50</span>';
+        if (years > 20) fi.innerHTML += `<span class="impact-tag impact-neutral">Long marriage (${years}y) — courts tend toward equal split</span>`;
+        fi.style.display = 'block';
+      }
+
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function formatMoney(val) {
+      if (val < 0) return '-$' + Math.abs(val).toLocaleString('en-US');
+      return '$' + val.toLocaleString('en-US');
+    }
+  </script>
+</body>
+</html>
